@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is a meibomian gland? · MGD-1K</title>
+  <meta name="description" content="A 40-second animation from a face to the inside of an eyelid: what a meibomian gland is, how infrared meibography photographs the glands, and how MGD-1K traced and graded them.">
+  <meta property="og:title" content="What is a meibomian gland? · MGD-1K">
+  <meta property="og:description" content="A 40-second animation from a face to the inside of an eyelid, and the infrared photograph of its glands.">
+  <meta property="og:image" content="https://mgd1k.github.io/assets/img/story-poster.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090b'/%3E%3Cpath d='M5 18c3-6 7-9 11-9s8 3 11 9c-3 3-7 5-11 5s-8-2-11-5z' fill='none' stroke='%23edebe8' stroke-width='1.6'/%3E%3Cpath d='M11 14v6M14 12.5v8.5M17 12.5v8.5M20 13.5v7' stroke='%23ff7a45' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- the story's data and the head it opens on, requested before story.js has even run -->
+  <link rel="preload" href="story-data.json" as="fetch" crossorigin>
+  <link rel="preload" href="story-face.webp" as="image">
+  <link rel="preload" href="story-face-eyes.webp" as="image">
+  <link rel="preload" href="story-face-eyeR.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="story.css">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    // ?embed: the home page's preview. The film alone, and the page around it owns all input (story.js).
+    if (/[?&]embed(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('embed');
+    // Until story.js is ready, keep the visitor's first intent (a step, Home/End or play) instead of dropping it;
+    // story.js replays it and removes these listeners.
+    if (!document.documentElement.classList.contains('embed')) (function () {
+      var q = { d: 0, jump: null, play: false }, on = [], w = -1e9, t = null;
+      function add(type, f, o) { addEventListener(type, f, o); on.push([type, f, o]); }
+      add('wheel', function (e) { if (e.ctrlKey || !e.deltaY) return; e.preventDefault(); if (e.timeStamp - w > 600) q.d += e.deltaY > 0 ? 1 : -1; w = e.timeStamp; }, { passive: false });
+      add('touchstart', function (e) { t = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+      add('touchend', function (e) { if (t == null) return; var dy = t - e.changedTouches[0].clientY; t = null; if (Math.abs(dy) > 34) q.d += dy > 0 ? 1 : -1; }, { passive: true });
+      add('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+        var k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown') q.d++;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') q.d--;
+        else if (k === 'Home' || k === 'End') { q.jump = k === 'End' ? 'end' : 'home'; q.d = 0; }
+      });
+      add('click', function (e) { if (e.target.closest && e.target.closest('#play')) q.play = !q.play; });
+      window.__storyEarly = { q: q, off: function () { on.forEach(function (x) { removeEventListener(x[0], x[1], x[2]); }); } };
+    })();
+  </script>
+</head>
+<body>
+<main>
+  <section class="story" id="story" aria-labelledby="storyTitle">
+    <a class="home" id="home" href="../#film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>MGD-1K</a>
+    <h1 class="sr-only" id="storyTitle">What is a meibomian gland? An animated explanation</h1>
+    <div class="stage">
+      <ol class="caps" id="caps">
+        <li><span class="n">01</span><h2>Look closer.</h2><p>Meibomian glands are tiny oil glands inside the eyelids. You can’t see them from the outside.</p></li>
+        <li><span class="n">02</span><h2>Along every lid margin.</h2><p>Roughly 25–40 sit in the upper lid and 20–30 in the lower. Their openings line the edge of the lid, just behind the lashes.</p></li>
+        <li><span class="n">03</span><h2>Turn the eyelid out.</h2><p>To see the glands themselves, the patient looks up and the clinician gently turns the lower lid out, exposing its inner surface.</p></li>
+        <li><span class="n">04</span><h2>Light it in infrared.</h2><p>Under infrared light the glands stand out from the surrounding tissue. This is meibography, and every MGD-1K image is one of these.</p></li>
+        <li><span class="n">05</span><h2>Trace every gland.</h2><p>For MGD-1K, investigators traced the eyelid and every gland by hand: 2,000 masks for 1,000 images.</p></li>
+        <li><span class="n">06</span><h2>Healthy, or missing?</h2><p>The glands secrete meibum, the oil that keeps tears from evaporating. In meibomian gland dysfunction they shrink and drop out. Experts grade the loss from 0 to 3.</p><a class="cap-next" href="../#explore">Explore all 1,000 images ›</a></li>
+      </ol>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+
+      <div class="canvas" id="canvas">
+        <div class="lays" id="lays">
+          <svg class="lay" id="layDraw" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <defs id="defsDraw"></defs>
+            <g id="world"></g>
+          </svg>
+          <svg class="lay" id="layPhoto" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <defs id="defsPhoto">
+              <mask id="mFeather" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="900"><image id="featherImg" x="-100" y="-100" width="1200" height="700" preserveAspectRatio="none"/></mask>
+              <radialGradient id="gDev" gradientUnits="userSpaceOnUse" cx="560" cy="270" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+              <mask id="mDev" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="900"><rect x="-200" y="-200" width="1400" height="900" fill="url(#gDev)"/></mask>
+            </defs>
+            <g id="worldPhoto"></g>
+          </svg>
+          <svg class="lay" id="layLabel" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <g id="worldLabel"></g>
+          </svg>
+        </div>
+
+        <div class="hud hud--ir" id="hudIr" aria-hidden="true"><i></i>Infrared · meibography</div>
+        <div class="hud hud--keys" id="hudKeys" aria-hidden="true"><span><i class="k-gl"></i>gland (human)</span><span><i class="k-lid"></i>eyelid (human)</span></div>
+        <div class="hud hud--grade" id="hudGrade" aria-hidden="true">
+          <span class="hg__lab">Meiboscore</span>
+          <span class="hg__scale" id="hgScale"><b>0</b><b>1</b><b>2</b><b>3</b><i id="hgThumb"></i></span>
+          <span class="hg__ratio">glands cover <b id="hgRatio">44%</b> of the lid</span>
+        </div>
+      </div>
+      <div class="ctrl">
+        <button class="play" id="play" type="button" aria-label="Play the animation" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><path class="i-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+        <div class="track"><div class="progress" aria-hidden="true"><i id="prog"></i></div><div class="stops" id="stops"></div></div>
+        <button class="fs" id="fs" type="button" aria-label="Full screen" title="Full screen (F)" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-in" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/><path class="i-out" d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"/></svg></button>
+        <span class="hint" id="hint"><span class="hint--fine">Scroll, or press play</span><span class="hint--touch">Swipe up, or press play</span></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="story.js" defer></script>
+</body>
+</html>

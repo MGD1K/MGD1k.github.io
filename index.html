@@ -1,384 +1,1002 @@
-<!DOCTYPE html>
-<html style="font-size: 16px;">
-
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="utf-8">
-  <meta name="keywords" content="MGD-1k Dataset, Dataset distribution, Download MGD-1k Dataset">
-  <meta name="description" content="">
-  <meta name="page_type" content="np-template-header-footer-from-plugin">
-  <title>Home</title>
-  <link rel="stylesheet" href="nicepage.css" media="screen">
-  <link rel="stylesheet" href="Home.css" media="screen">
-  <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
-  <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
-  <meta name="generator" content="Nicepage 2.28.1, nicepage.com">
-  <link id="u-theme-google-font" rel="stylesheet"
-    href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i">
-  <link id="u-page-google-font" rel="stylesheet"
-    href="https://fonts.googleapis.com/css?family=Roboto+Slab:100,300,400,700|Abril+Fatface:400">
-
-
-
-
-
-  <script type="application/ld+json">{
-		"@context": "http://schema.org",
-		"@type": "Organization",
-		"name": "",
-		"url": "index.html"
-}</script>
-  <meta property="og:title" content="Home">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MGD-1K · Infrared Meibography Dataset</title>
+  <meta name="description" content="MGD-1K: a public dataset of 1,000 infrared meibography images with hand-traced meibomian gland and eyelid masks and up to six expert meiboscore readings per image.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://mgd1k.github.io/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#478ac9">
-  <link rel="canonical" href="index.html">
-  <meta property="og:url" content="index.html">
+  <meta property="og:title" content="MGD-1K · Every meibomian gland, traced by hand">
+  <meta property="og:description" content="1,000 infrared meibography images · hand-traced gland + eyelid masks · up to six expert meiboscores per image.">
+  <meta property="og:url" content="https://mgd1k.github.io/">
+  <meta property="og:image" content="https://mgd1k.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090b'/%3E%3Cpath d='M5 18c3-6 7-9 11-9s8 3 11 9c-3 3-7 5-11 5s-8-2-11-5z' fill='none' stroke='%23edebe8' stroke-width='1.6'/%3E%3Cpath d='M11 14v6M14 12.5v8.5M17 12.5v8.5M20 13.5v7' stroke='%23ff7a45' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="preload" as="image" href="assets/img/wall.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "MGD-1K: Infrared Meibography Dataset",
+    "alternateName": "MGD-1K",
+    "description": "MGD-1K contains 1,000 non-contact infrared meibography images (1280×640) of upper and lower eyelids from 320 patients examined for dry eye. Each image has a hand-traced meibomian gland mask, a hand-traced eyelid mask and up to six meiboscore readings (two meibomian gland dysfunction experts × three rounds) on Arita's 0–3 scale; 941 images have all six.",
+    "url": "https://mgd1k.github.io/",
+    "sameAs": "https://github.com/MGD1K/MGD1k",
+    "keywords": ["meibography", "meibomian gland dysfunction", "dry eye", "infrared imaging", "medical image segmentation", "meiboscore"],
+    "measurementTechnique": "Non-contact infrared meibography (LipiView II Ocular Surface Interferometer)",
+    "variableMeasured": ["Meibomian gland segmentation", "Eyelid segmentation", "Meiboscore (0–3)"],
+    "isAccessibleForFree": true,
+    "temporalCoverage": "2019-04/2020-04",
+    "creator": [
+      {"@type": "Person", "name": "Ripon Kumar Saha", "url": "https://rksaha.com"},
+      {"@type": "Person", "name": "A. M. Mahmud Chowdhury"},
+      {"@type": "Person", "name": "Kyung-Sun Na"},
+      {"@type": "Person", "name": "Gyu Deok Hwang"},
+      {"@type": "Person", "name": "Youngsub Eom"},
+      {"@type": "Person", "name": "Jaeyoung Kim"},
+      {"@type": "Person", "name": "Hae-Gon Jeon"},
+      {"@type": "Person", "name": "Ho Sik Hwang"},
+      {"@type": "Person", "name": "Euiheon Chung"}
+    ],
+    "citation": "Saha RK, Chowdhury AMM, Na KS, Hwang GD, Eom Y, Kim J, Jeon HG, Hwang HS, Chung E. Automated quantification of meibomian gland dropout in infrared meibography using deep learning. The Ocular Surface. 2022;26:283-294. doi:10.1016/j.jtos.2022.06.006",
+    "distribution": [
+      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Complete dataset", "contentUrl": "https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip"},
+      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Meibomian gland masks", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"},
+      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Eyelid masks", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"},
+      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Graded meiboscores", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"}
+    ]
+  }
+  </script>
 </head>
 
-<body data-home-page="Home.html" data-home-page-title="Home" class="u-body">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6.5 11l5.5 5.5 5.5-5.5M5 20h14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M11 3v2h2v2h-2v2h2v2h-2v3h2v3h-2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol>
+</svg>
 
-  <header class="u-clearfix u-header u-palette-5-dark-2 u-header" id="sec-8687">
-    <div class="u-clearfix u-sheet u-sheet-1">
-      <nav class="u-menu u-menu-dropdown u-offcanvas u-menu-1">
-        <div class="menu-collapse" style="font-size: 1rem; letter-spacing: 0;">
-          <a class="u-button-style u-custom-left-right-menu-spacing u-custom-padding-bottom u-custom-top-bottom-menu-spacing u-nav-link u-text-active-white u-text-hover-palette-2-base u-text-white" href="#">
-            <svg><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#menu-hamburger"></use></svg>
-          </a>
-        </div>
-        <div class="u-custom-menu u-nav-container">
-          <ul class="u-nav u-unstyled u-nav-1">
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#MGD1KDataset" style="padding: 10px 13px;">Overview</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DemographicDistribution" style="padding: 10px 13px;">Demographics</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DatasetCuration" style="padding: 10px 13px;">Curation</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#ExpertValidation" style="padding: 10px 13px;">Validation</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#MorphologicalAnalysis" style="padding: 10px 13px;">Analysis</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DownloadDataset" style="padding: 10px 13px; color: #7feaf8; font-weight: 800;;">Download</a></li>
-            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#project-info-section" style="padding: 10px 13px;">Info</a></li>
-            
-          </ul>
-        </div>
-        <div class="u-custom-menu u-nav-container-collapse">
-          <div class="u-black u-container-style u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-            <div class="u-menu-close"></div>
-            <ul class="u-align-center u-nav u-popupmenu-items u-unstyled u-nav-2">
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#MGD1KDataset" style="padding: 10px 13px;">Overview</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DemographicDistribution" style="padding: 10px 13px;">Demographics</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DatasetCuration" style="padding: 10px 13px;">Curation</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#ExpertValidation" style="padding: 10px 13px;">Validation</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#MorphologicalAnalysis" style="padding: 10px 13px;">Analysis</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#DownloadDataset" style="padding: 10px 13px;">Download</a></li>
-              <li class="u-nav-item"><a class="u-button-style u-nav-link" href="#project-info-section" style="padding: 10px 13px;">Info</a></li>
-              
-            </ul>
-          </div>
-          <div class="u-black u-menu-overlay u-opacity u-opacity-70"></div>
-        </div>
-      </nav>
-      <p class="u-custom-font u-font-roboto-slab u-text u-text-default u-text-1">MGD-1k Dataset</p>
+<header class="nav" data-theme="dark" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="MGD-1K home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17c3.5-6.5 8-9.5 13-9.5s9.5 3 13 9.5c-3.5 3.5-8 5.5-13 5.5S6.5 20.5 3 17z" fill="none" stroke="#edebe8" stroke-width="1.5"/><path d="M10 13.5v6.5M13.5 12v9M17 11.8v9.4M20.5 12.6v8M23.6 14v5" stroke="#ff7a45" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span><b>MGD</b>‑1K</span>
+    </a>
+    <nav class="nav__nav" aria-label="Sections"><ul class="nav__links" id="navlinks">
+      <li><a href="#film" data-spy="primer">Glands 101</a></li>
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#labels">Human labels</a></li>
+      <li><a href="#grades">Expert grades</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ul></nav>
+    <div class="nav__cta">
+      <a class="icon-btn nav__gh" href="https://github.com/MGD1K/MGD1k" target="_blank" rel="noopener" aria-label="MGD-1K on GitHub"><svg><use href="#i-gh"/></svg></a>
+      <a class="btn btn--primary btn--sm" href="#download"><svg><use href="#i-down"/></svg><span>Download<span class="hide-sm"> dataset</span></span></a>
+      <button class="icon-btn nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#i-menu"/></svg></button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main id="main">
 
-    <section class="u-clearfix u-grey-5 u-section-1" id="MGD1KDataset">
-    <div class="u-clearfix u-sheet u-sheet-1">
-      <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-        <div class="u-layout">
-          <div class="u-layout-row">
-            <div class="u-align-left u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-1">
-              <div class="u-container-layout u-container-layout-1">
-                <h6 class="u-text u-text-1">Dataset overview</h6>
-                <h2 class="u-custom-font u-text u-text-2">MGD-1k Dataset</h2>
-                <p class="u-text u-text-3">This MGD-1k dataset contains 1,000 infrared images of Meibomian Gland. All
-                  images are precisely annotated by investigators under direct supervision of MGD(meibomian gland
-                  dysfunction) experts and professional ophthalmologists.<br>
-                  <br>This dataset is arranged into:-<br>
-                  <br>
-                </p>
-                <ul class="u-text u-text-4">
-                  <li>1000 images of Meibomian Gland</li>
-                  <li>associated 1000 images of gland mask</li>
-                  <li>associated 1000 images of eyelid mask</li>
-                  <li>6 rounds of meiboscore for each image</li>
-                </ul>
-              </div>
-            </div>
-            <div
-              class="u-align-center u-container-style u-layout-cell u-left-cell u-shape-rectangle u-size-30 u-layout-cell-2"
-              src="">
-              <div class="u-container-layout u-valign-top u-container-layout-2">
-                <img class="u-expanded-width u-image u-image-contain u-image-1" src="images/Dataset-Image.png">
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- ====================================================== HERO -->
+<section class="hero t-dark" id="top" data-theme="dark" aria-labelledby="hero-title">
+  <div class="hero__wall" aria-hidden="true">
+    <img class="wall-base" src="assets/img/wall.webp" alt="" width="2605" height="993" fetchpriority="high">
+  </div>
+  <div class="hero__shade"></div>
+  <div class="hero__glowlayer" aria-hidden="true"><img class="wall-glow" id="wallGlow" src="assets/img/wall-glow.webp" alt="" width="2605" height="993" decoding="async"></div>
+  <div class="hero__lens-ring" id="lensRing" aria-hidden="true"></div>
+
+  <div class="wrap hero__top">
+    <span class="eyebrow">MGD-1K · Public infrared meibography dataset</span>
+    <h1 id="hero-title">Every meibomian gland. <em>Traced by hand.</em></h1>
+    <p class="hero__lede">1,000 infrared images from 320 patients, each with hand‑traced gland and eyelid masks and up to six expert meiboscore readings.</p>
+  </div>
+
+  <div class="wrap hero__bottom">
+    <dl class="specs">
+      <div><dt>infrared images</dt><dd class="num">1,000</dd></div>
+      <div><dt>hand‑traced masks</dt><dd class="num">2,000</dd></div>
+      <div><dt>expert readings</dt><dd class="num">5,914</dd></div>
+      <div><dt>everything, one ZIP</dt><dd class="num">153<small>MB</small></dd></div>
+    </dl>
+    <div class="hero__actions">
+      <a class="btn btn--xl btn--primary" href="https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip">
+        <span class="btn__icon"><svg><use href="#i-down"/></svg></span>
+        <span class="btn__text">Download the full dataset<span class="btn__meta">ZIP · 153 MB</span></span>
+      </a>
+      <a class="btn btn--xl btn--light" href="#explore">Explore the images</a>
+    </div>
+    <p class="hero__links">
+      <a href="#film">What is a meibomian gland? ›</a><a href="https://doi.org/10.1016/j.jtos.2022.06.006" target="_blank" rel="noopener">Read the paper ›</a><a href="https://arxiv.org/abs/2205.15543" target="_blank" rel="noopener">arXiv ›</a><a href="https://github.com/MGD1K/MGD1k" target="_blank" rel="noopener">GitHub ›</a><a href="#cite">Cite ›</a>
+    </p>
+  </div>
+</section>
+
+<aside class="featured" aria-label="Press coverage">
+  <div class="wrap">
+    <span class="featured__lab">Featured in</span>
+    <ul class="featured__list">
+      <li><a href="https://www.yna.co.kr/view/AKR20220811065100017" target="_blank" rel="noopener">Yonhap News</a></li>
+      <li><a href="https://www.etnews.com/20220811000001" target="_blank" rel="noopener">Electronic Times</a></li>
+      <li><a href="https://www.dongascience.com/en/news/55776" target="_blank" rel="noopener">Dong‑A Science</a></li>
+      <li><a href="https://www.hankyung.com/it/article/2022082307891" target="_blank" rel="noopener">Korea Economic Daily</a></li>
+      <li><a href="https://www.asiae.co.kr/article/2022112511140994601" target="_blank" rel="noopener">Asia Economy</a></li>
+      <li><a href="https://www.fnnews.com/news/202208111106046670" target="_blank" rel="noopener">Financial News</a></li>
+      <li><a href="https://www.aitimes.com/news/articleView.html?idxno=146336" target="_blank" rel="noopener">AI Times</a></li>
+      <li><a href="https://www.ophthalmologyadvisor.com/news/artificial-intelligence-can-analyze-meibography-for-ded/" target="_blank" rel="noopener">Ophthalmology Advisor</a></li>
+    </ul>
+    <a class="featured__more" href="news.html">39 articles ›</a>
+  </div>
+</aside>
+
+<!-- ====================================================== 00 PRIMER: what is a meibomian gland?
+     The film is the animated explainer (lab/story.html). On a device that can hover it plays here, in a
+     preview (lab/story.html?embed) that runs only while the pointer is over it; a click opens the full
+     animation where the preview had got to. Elsewhere this is a poster that opens the full animation.
+     The chapter titles and texts below are the captions of lab/story.html: keep the two in step. -->
+<section class="section t-light primer" data-theme="light" id="primer" aria-labelledby="primer-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">Glands 101</div>
+      <h2 class="sec-title reveal" id="primer-title">What is a meibomian gland?</h2>
+    </div>
+
+    <div class="film reveal" id="film" data-delay="1">
+      <div class="film__box" id="filmBox">
+        <img class="film__poster" src="assets/img/story-poster.webp" alt="" width="2400" height="1440" loading="lazy" decoding="async">
+        <a class="film__screen" id="filmScreen" href="lab/story.html?play" aria-label="See what a meibomian gland is: a 40-second animation">
+          <span class="film__cta" aria-hidden="true">
+            <span class="film__play"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z"/></svg></span>
+            <span class="film__words"><b>See what a meibomian gland is</b><span class="film__how" id="filmHow">40‑second animation</span></span>
+          </span>
+          <span class="film__open" aria-hidden="true">Open the full animation<svg><use href="#i-expand"/></svg></span>
+        </a>
       </div>
-    </div>
-  </section>
-
-
-  <section class="u-clearfix u-section-2" id="DatasetInfo">
-    <div class="u-clearfix u-sheet u-sheet-1">
-      <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-        <div class="u-gutter-0 u-layout">
-          <div class="u-layout-row">
-            <!-- <div
-              class="u-container-style u-hidden-sm u-hidden-xs u-layout-cell u-left-cell u-size-4 u-size-60-md u-layout-cell-1">
-              <div class="u-container-layout u-valign-middle-xl u-container-layout-1">
-                <div class="u-align-left u-border-8 u-border-black u-line u-line-vertical u-line-1"></div>
-              </div>
-            </div> -->
-            <div
-              class="u-align-left u-container-style u-layout-cell u-size-33-xl u-size-35-lg u-size-35-sm u-size-35-xs u-size-60-md u-layout-cell-2">
-              <div class="u-container-layout u-valign-middle u-container-layout-2">
-                <h2 class="u-custom-font u-text u-text-1">Dataset distribution</h2>
-                <ul class="u-text u-text-2">
-                  <li style="">Number of Patients: 320</li>
-                  <li style="">Age: Men (mean 51, std 19), Women (mean: 55
-                    years,&nbsp; std 19)<br>
-                  </li>
-                  <li style="">Men/Women ratio: 322(32.2%) vs 678 (67.8%)<br>
-                  </li>
-                  <li style="">Number of Meibomian
-                    Gland Images: 1000<br>
-                  </li>
-                  <li style="">Upper Eyelid images:&nbsp; 467<br>
-                  </li>
-                  <li style="">Lower Eyelid images:&nbsp; 533<br>
-                  </li>
-                  <li style="">Gradable Image* :&nbsp;&nbsp;941 [94.1%]<br>
-                  </li>
-                  <li style="">Color Channel:&nbsp;Single/Grayscale&nbsp;&nbsp;<br>
-                  </li>
-                  <li style="">Imaging Device:&nbsp;LipiView II Ocular Surface Interferometer<br>
-                  </li>
-                  <li style="">Duration of data collection:&nbsp;2019 April to 2020 April (1 year)</li>
-                </ul>
-                <p class="u-text u-text-default u-text-3">*
-                  Within 1000 images, 59 images were marked as ungradable at least in one out of 6 rounds. All 941
-                  images contain full gradings.</p>
-              </div>
-            </div>
-            <div
-              class="u-align-center-xl u-container-style u-image u-layout-cell u-right-cell u-size-21-lg u-size-21-sm u-size-21-xs u-size-23-xl u-size-60-md u-image-1">
-              <div class="u-container-layout u-container-layout-3"></div>
-            </div>
-          </div>
+      <div class="film__foot">
+        <ol class="chapters" id="chapters" aria-label="Chapters">
+          <li class="is-on" data-say="Meibomian glands are tiny oil glands inside the eyelids. You can’t see them from the outside."><a href="lab/story.html?scene=0&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">01</span><span class="ch__t">Look closer</span></a></li>
+          <li data-say="Roughly 25–40 sit in the upper lid and 20–30 in the lower. Their openings line the edge of the lid, just behind the lashes."><a href="lab/story.html?scene=1&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">02</span><span class="ch__t">Along every lid margin</span></a></li>
+          <li data-say="To see the glands themselves, the patient looks up and the clinician gently turns the lower lid out, exposing its inner surface."><a href="lab/story.html?scene=2&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">03</span><span class="ch__t">Turn the eyelid out</span></a></li>
+          <li data-say="Under infrared light the glands stand out from the surrounding tissue. This is meibography, and every MGD-1K image is one of these."><a href="lab/story.html?scene=3&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">04</span><span class="ch__t">Light it in infrared</span></a></li>
+          <li data-say="For MGD-1K, investigators traced the eyelid and every gland by hand: 2,000 masks for 1,000 images."><a href="lab/story.html?scene=4&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">05</span><span class="ch__t">Trace every gland</span></a></li>
+          <li data-say="The glands secrete meibum, the oil that keeps tears from evaporating. In meibomian gland dysfunction they shrink and drop out. Experts grade the loss from 0 to 3."><a href="lab/story.html?scene=5&amp;play"><span class="ch__bar" aria-hidden="true"><i></i></span><span class="ch__n">06</span><span class="ch__t">Healthy, or missing?</span></a></li>
+        </ol>
+        <div class="film__say">
+          <p id="filmSay"><b>Look closer.</b> Meibomian glands are tiny oil glands inside the eyelids. You can’t see them from the outside.</p>
+          <a class="btn btn--primary film__btn" href="lab/story.html?play"><svg><use href="#i-expand"/></svg>Watch the full animation</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-  <section class="u-clearfix u-grey-5 u-section-1" id="DemographicDistribution">
-    <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-      <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-        <div class="u-layout">
-          <div class="u-layout-row">
-            <div class="u-align-left u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-1">
-              <div class="u-container-layout u-container-layout-1">
-                <h6 class="u-text u-text-1">Demographic Distribution</h6>
-                <h2 class="u-custom-font u-text u-text-2">Understanding MGD Across Age Groups</h2>
-                <p class="u-text u-text-3">
-                  The MGD-1k dataset includes a diverse range of subjects, offering a substantial demographic representation for research into age-related patterns in Meibomian Gland Dysfunction. The age distribution of participants, as shown in the accompanying graph, provides critical insights into the prevalence and manifestation of MGD across different life stages.
-                </p>
-              </div>
-            </div>
-            <div class="u-align-center u-container-style u-layout-cell u-left-cell u-shape-rectangle u-size-30 u-layout-cell-2" src="">
-              <div class="u-container-layout u-valign-top u-container-layout-2">
-                <img class="u-expanded-width u-image u-image-contain u-image-1" src="images/MenWomen.jpg" alt="Age Distribution of MG Patients">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <section class="u-clearfix u-section-1" id="DatasetCuration">
-    <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-      <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-        <div class="u-layout">
-          <div class="u-layout-row">
-            <div class="u-align-left u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-1">
-              <div class="u-container-layout u-container-layout-1">
-                <h6 class="u-text u-text-1">Dataset Curation</h6>
-                <h2 class="u-text u-text-2">Annotation and Eligibility</h2>
-                <p class="u-text u-text-3">
-                  The MGD-1k dataset was meticulously curated to ensure the highest quality. An extensive annotation process was followed by rigorous verification, which is critical for the dataset's utility in machine learning applications. This flowchart illustrates the detailed steps undertaken to prepare the dataset.
-                </p>
-                </div>
-            </div>
-            <div class="u-align-center u-container-style u-layout-cell u-left-cell u-shape-rectangle u-size-30 u-layout-cell-2" src="">
-              <div class="u-container-layout u-valign-top u-container-layout-2">
-                <img class="u-expanded-width u-image u-image-contain u-image-1" src="images/FLowChart.jpg" alt="Age Distribution of MG Patients">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="u-clearfix u-grey-5 u-section-1" id="ExpertValidation">
-  <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-    <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-      <div class="u-layout">
-        
-        <!-- Text Block -->
-        <div class="u-layout-row">
-          <div class="u-align-left u-container-style u-layout-cell u-size-60">
-            <div class="u-container-layout u-valign-middle u-container-layout-1">
-              <h6 class="u-text u-text-1">Expert Validation</h6>
-              <h2 class="u-text u-text-2">Consistency of Meiboscores</h2>
-              <p class="u-text u-text-3">
-                The high level of expert agreement on meiboscore grading showcased in this dataset underscores the precision and reliability of the annotations. The consistent grading by MGD experts across multiple rounds provides a strong foundation for AI-based diagnostic model development.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Image Block -->
-        <div class="u-layout-row">
-          <div class="u-align-center u-container-style u-layout-cell u-size-60 u-layout-cell-2">
-            <div class="u-container-layout u-valign-middle u-container-layout-2">
-              <img class="u-expanded-width u-image u-image-contain u-image-1" src="images/Score.jpg" alt="Meiboscores Validation">
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </div>
 </section>
 
+<!-- ====================================================== 01 DATASET -->
+<section class="section t-gray" data-theme="light" id="dataset" aria-labelledby="dataset-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">The dataset</div>
+        <h2 class="sec-title reveal" id="dataset-title">One image. <em>Four aligned layers.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">Every infrared capture ships with a hand‑traced eyelid mask, a hand‑traced gland mask and the experts' meiboscore readings, all pixel‑aligned at 1280 × 640. Pick a layer to isolate it.</p>
+    </div>
 
-<section class="u-clearfix u-section-1" id="MorphologicalAnalysis">
-  <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-    <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
-      <div class="u-layout">
-        <div class="u-layout-row">
-          <div class="u-align-left u-container-style u-layout-cell u-right-cell u-size-30 u-layout-cell-1">
-            <div class="u-container-layout u-container-layout-1">
-              <h6 class="u-text u-text-1">Morphological Analysis</h6>
-              <h2 class="u-text u-text-2">Normal vs. Atrophic MG</h2>
-              <p class="u-text u-text-3">
-                The MGD-1k dataset provides invaluable morphological insights into Meibomian Gland Dysfunction by offering a detailed comparison between normal and atrophic gland conditions. These annotated images are crucial for advancing our understanding of MGD and refining diagnostic criteria.
-              </p>
-              </div>
-          </div>
-          <div class="u-align-center u-container-style u-layout-cell u-left-cell u-shape-rectangle u-size-30 u-layout-cell-2" src="">
-            <div class="u-container-layout u-valign-top u-container-layout-2">
-              <img class="u-expanded-width u-image u-image-contain u-image-1" src="images/NormalVsAtrophy.jpg" alt="Age Distribution of MG Patients">
+    <div class="anatomy">
+      <div class="stack" id="stack" aria-hidden="true">
+        <div class="stack__scene">
+          <div class="stack__layer stack__layer--ir"><img src="assets/img/anat-ir.webp" alt="" width="1024" height="512" loading="lazy"><span class="stack__tag"><b>Infrared image</b><i>JPG · 1280 × 640</i></span></div>
+          <div class="stack__layer stack__layer--lid"><img src="assets/img/anat-lid.webp" alt="" width="1024" height="512" loading="lazy"><span class="stack__tag"><b>Eyelid mask</b><i>PNG · human</i></span></div>
+          <div class="stack__layer stack__layer--mg"><img src="assets/img/anat-mg.webp" alt="" width="1024" height="512" loading="lazy"><span class="stack__tag"><b>Gland mask</b><i>PNG · human</i></span></div>
+          <div class="stack__layer stack__layer--score">
+            <div class="score-sheet">
+              <span class="who">Expert 1</span><b>0</b><b>0</b><b>0</b>
+              <span class="who">Expert 2</span><b>0</b><b>0</b><b>0</b>
             </div>
+            <span class="stack__tag"><b>Meiboscore readings</b><i>XLSX · 2 × 3</i></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ol class="layers" id="layers">
+          <li><button class="layer-btn" data-layer="ir" aria-pressed="false"><span class="sw ir" aria-hidden="true"></span><span><span class="lt">Infrared image</span><span class="ld">The original reflected‑IR capture of the everted lid.</span><code>Original Images/ · .JPG</code></span></button></li>
+          <li><button class="layer-btn" data-layer="lid" aria-pressed="false"><span class="sw lid" aria-hidden="true"></span><span><span class="lt">Eyelid mask <span class="by">human</span></span><span class="ld">Tarsal region from lid margin to tarsal fold: the denominator of the MG ratio.</span><code>Eyelid Lebels/ · .png</code></span></button></li>
+          <li><button class="layer-btn" data-layer="mg" aria-pressed="false"><span class="sw mg" aria-hidden="true"></span><span><span class="lt">Gland mask <span class="by">human</span></span><span class="ld">Every individual gland traced. Here glands cover <b class="num">46.7%</b> of the lid.</span><code>Meibomian Gland Labels/ · .png</code></span></button></li>
+          <li><button class="layer-btn" data-layer="score" aria-pressed="false"><span class="sw score" aria-hidden="true"></span><span><span class="lt">Meiboscore readings <span class="by">human</span></span><span class="ld">Two experts × three rounds, plus the consensus. This image: unanimous 0.</span><code>Graded Meiboscore/ · .xlsx .csv</code></span></button></li>
+        </ol>
+        <p class="caption">Sample: upper lid of a right eye, <span class="mono fname">DMI_OD_UPPER_<wbr>REFLECTED_IR_<wbr>13902155</span>.</p>
+      </div>
+    </div>
+
+    <div class="cohort">
+      <article class="card tile reveal">
+        <span class="label">Images</span>
+        <div class="big num">1,000</div>
+        <div class="splits">
+          <div class="splitrow"><span>Eyelid</span>
+            <div><div class="splitbar" aria-hidden="true"><span style="width:46.7%" class="t1"></span><span style="width:53.3%" class="t2"></span></div>
+            <div class="splitlab"><span><b>467</b> upper</span><span><b>533</b> lower</span></div></div>
+          </div>
+          <div class="splitrow"><span>Eye</span>
+            <div><div class="splitbar" aria-hidden="true"><span style="width:53.4%" class="t1"></span><span style="width:46.6%" class="t2"></span></div>
+            <div class="splitlab"><span><b>534</b> right (OD)</span><span><b>466</b> left (OS)</span></div></div>
+          </div>
+          <div class="splitrow"><span>Split</span>
+            <div><div class="splitbar" aria-hidden="true"><span style="width:80%" class="t1"></span><span style="width:20%" class="t2"></span></div>
+            <div class="splitlab"><span><b>800</b> training</span><span><b>200</b> validation</span></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tile reveal" data-delay="1">
+        <span class="label">Patients</span>
+        <div class="tile-row"><div class="big num">320</div><p>Mean age <b>54.6 ± 20.2</b> years<br>107 men · 213 women</p></div>
+        <div id="pyramid" class="foot" role="img" aria-label="Age distribution of the 320 patients by decade and sex, as plotted in the paper. Most patients are between 50 and 79; women outnumber men two to one."></div>
+        <p class="caption tight">Age bins as plotted in the paper (Suppl. Fig. 2).</p>
+      </article>
+
+      <article class="card tile reveal" data-delay="2">
+        <span class="label">Consensus meiboscore</span>
+        <div class="tile-row"><div class="big num">941</div><p>images with all six readings<br>59 have at least one marked ungradable</p></div>
+        <div class="gradebars foot" id="gradebars" role="img" aria-label="Consensus meiboscore over all 1,000 images: 180 grade 0, 612 grade 1, 168 grade 2, 40 grade 3."></div>
+        <p class="caption tight">All 1,000 images; consensus = mean of available readings, halves rounded up.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== 02 HUMAN LABELS -->
+<section class="section section--labels t-dark" data-theme="dark" id="labels" aria-labelledby="labels-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Human labels</div>
+        <h2 class="sec-title reveal" id="labels-title">Labelled by people. <em class="ember">Gland by gland.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">Investigators (computer scientists) traced every meibomian gland and the eyelid boundary by hand, under the direct supervision of an MGD specialist, with multiple revision passes. Below, one of the 1,000 tracings is redrawn from the released masks.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tracer reveal" id="tracer">
+      <figure class="tracer__fig">
+        <div class="tracer__media" id="traceMedia" data-mode="fill" role="img" aria-label="Upper eyelid in infrared with the human tracing of the eyelid boundary (violet) and the meibomian glands (ember), redrawn from the released masks.">
+          <img src="assets/img/trace-ir.webp" alt="" width="960" height="480" loading="lazy">
+          <svg class="tracer__svg" id="traceSvg" viewBox="0 0 960 480" aria-hidden="true" focusable="false"></svg>
+          <span class="tracer__status" id="traceStatus" aria-hidden="true">Human tracing</span>
+        </div>
+        <figcaption class="tracer__bar">
+          <div class="keys"><span class="key"><i class="ember"></i>gland (human)</span><span class="key"><i class="violet"></i>eyelid (human)</span></div>
+          <div class="tracer__ctrl">
+            <div class="seg" role="group" aria-label="Label view" id="traceMode"><button type="button" aria-pressed="true" data-v="fill">Filled</button><button type="button" aria-pressed="false" data-v="outline">Outline</button><button type="button" aria-pressed="false" data-v="off">Image only</button></div>
+            <button type="button" class="tracer__replay" id="traceReplay" aria-label="Replay the tracing"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.6 2.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+          </div>
+        </figcaption>
+        <p class="tracer__note">Upper lid, right eye · all six expert readings 0 · glands cover 46.7% of the eyelid. Shown at the camera’s native resolution (1280 × 640, cropped).</p>
+      </figure>
+      <dl class="tracer__stats">
+        <div><dt>hand‑traced masks released, one gland and one eyelid mask per image</dt><dd class="num">2,000</dd></div>
+        <div><dt>of tracing: 1,000 images × 12–25 min each, the paper’s estimate</dt><dd class="num">≈&nbsp;200–420&nbsp;h</dd></div>
+        <div><dt>gland pixels (value ≥ 128), about 44,000 per image</dt><dd class="num">44&nbsp;M</dd></div>
+        <div><dt>mean IoU between two investigators’ tracings of the 200 validation images</dt><dd class="num">64.0%</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="labels-pair">
+      <article class="card reveal">
+        <div class="card-head">
+          <div><h3 class="card-title">Why trace individual glands?</h3><p class="card-sub">Outlining the whole gland field, as several earlier studies did, counts the gaps between glands as gland. The paper's worked example: one atrophic and one normal lid.</p></div>
+          <div class="seg" role="group" aria-label="Method" id="contourSel"><button type="button" aria-pressed="false" data-v="orig">Original</button><button type="button" aria-pressed="false" data-v="contour">Contour</button><button type="button" aria-pressed="true" data-v="indiv">Individual</button></div>
+        </div>
+        <div class="contour" id="contour">
+          <figure>
+            <div class="ph">
+              <img data-v="orig" src="assets/img/f13-A-orig.webp" alt="Atrophic meibomian glands, original image" loading="lazy" width="960" height="384">
+              <img data-v="contour" src="assets/img/f13-A-contour.webp" alt="Atrophic glands with the gland field outlined as one contour" loading="lazy" width="960" height="384">
+              <img data-v="indiv" class="on" src="assets/img/f13-A-indiv.webp" alt="Atrophic glands traced individually" loading="lazy" width="960" height="384">
+            </div>
+            <figcaption><span>Atrophic</span><span class="num" data-a="atro"><b>22.9 mm²</b> · ratio 20.2%</span></figcaption>
+          </figure>
+          <figure>
+            <div class="ph">
+              <img data-v="orig" src="assets/img/f13-N-orig.webp" alt="Normal meibomian glands, original image" loading="lazy" width="960" height="384">
+              <img data-v="contour" src="assets/img/f13-N-contour.webp" alt="Normal glands with the gland field outlined as one contour" loading="lazy" width="960" height="384">
+              <img data-v="indiv" class="on" src="assets/img/f13-N-indiv.webp" alt="Normal glands traced individually" loading="lazy" width="960" height="384">
+            </div>
+            <figcaption><span>Normal</span><span class="num" data-a="norm"><b>48.5 mm²</b> · ratio 40.2%</span></figcaption>
+          </figure>
+        </div>
+        <div class="callout" id="contourCallout"><b class="num">2.12×</b><span>normal‑to‑atrophic gland area with individual tracing, versus 1.68× with a contour (paper, Fig. 13).</span></div>
+        <dl class="conventions">
+          <dt>Gland</dt><dd>Every visible gland traced individually; dropout areas left unlabelled.</dd>
+          <dt>Eyelid</dt><dd>Lid margin to tarsal fold, lacrimal punctum to lateral canthus. The lower‑lid fold is less sharply defined, so lower‑lid ratios are less precise.</dd>
+          <dt>Pixels</dt><dd>8‑bit greyscale with soft edges; threshold at 128 for a binary mask.</dd>
+        </dl>
+      </article>
+
+      <article class="card reveal" data-delay="1">
+        <div class="card-head"><div><h3 class="card-title">Where glands live</h3><p class="card-sub">All human gland masks averaged per lid type. Brighter means more images have gland there; the violet line is where half of the eyelid masks overlap.</p></div></div>
+        <div class="heat">
+          <figure><img src="assets/img/heat-U.webp" alt="Average of 467 upper-lid gland masks: a broad oval band across the centre" loading="lazy" width="800" height="400"><figcaption><b>Upper lids</b> · 467 masks</figcaption></figure>
+          <figure><img src="assets/img/heat-L.webp" alt="Average of 533 lower-lid gland masks: a narrower curved band" loading="lazy" width="800" height="400"><figcaption><b>Lower lids</b> · 533 masks</figcaption></figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="provenance reveal">
+      <h3 class="card-title">How the labels were produced and split</h3>
+      <p class="card-sub provenance__sub">Every image went through the same five steps. Band widths are to scale, and bands turn ember once people have labelled the images. Images an expert could not grade stay in the release, tagged (hatched).</p>
+      <div class="flow" id="flow" role="img" aria-label="Labelling flow. Capture: 1,000 images from 572 eyes of 320 patients. Trace: 800 images traced once and 200 traced twice. Revise: all masks revised under an MGD specialist. Grade: 752 of the 800 and 189 of the 200 received all six readings; 48 and 11 were marked ungradable at least once. Split: training 800, validation 200."></div>
+      <ol class="flow__notes" id="flowNotes">
+        <li><b>Capture</b><span>LipiView II, one examiner, Apr 2019 – Apr 2020.</span></li>
+        <li><b>Trace</b><span>Glands and eyelid traced in Photoshop. The 200 validation images were traced by two investigators; the second tracings are not released.</span></li>
+        <li><b>Revise</b><span>Masks revised in several passes under the direct supervision of an MGD specialist.</span></li>
+        <li><b>Grade</b><span>Two experts, three rounds ≥ 1 week apart, in random order; graders could not share results.</span></li>
+        <li><b>Split</b><span>By image, as in the paper. 752 training and 189 validation images carry all six readings.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== 03 EXPERT GRADES -->
+<section class="section t-light" data-theme="light" id="grades" aria-labelledby="grades-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Expert grades</div>
+        <h2 class="sec-title reveal" id="grades-title">How much gland <em>is missing?</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">Two specialists graded gland dropout on Arita's four‑point meiboscore, three times each. These lower lids are four of the unanimous cases. Only <strong>231 of the 941</strong> fully graded images (25%) got the same grade in all six readings.</p>
+    </div>
+
+    <div class="scale" id="scale">
+      <figure class="reveal">
+        <div class="ph"><img src="assets/img/scale/778.webp" alt="Lower eyelid with dense, regular glands: grade 0" loading="lazy" width="640" height="320"><img class="ov" src="assets/img/scale/778m.webp" alt="" loading="lazy" width="640" height="320"></div>
+        <figcaption><span class="grade-pill g0">0</span><span class="gt">No dropout</span><span class="gd">Glands span the whole lid</span></figcaption>
+        <div class="scale-stat" data-grade="0"></div>
+      </figure>
+      <figure class="reveal" data-delay="1">
+        <div class="ph"><img src="assets/img/scale/150.webp" alt="Lower eyelid with minor gland loss at one end: grade 1" loading="lazy" width="640" height="320"><img class="ov" src="assets/img/scale/150m.webp" alt="" loading="lazy" width="640" height="320"></div>
+        <figcaption><span class="grade-pill g1">1</span><span class="gt">Less than ⅓ lost</span><span class="gd">The most common grade</span></figcaption>
+        <div class="scale-stat" data-grade="1"></div>
+      </figure>
+      <figure class="reveal" data-delay="2">
+        <div class="ph"><img src="assets/img/scale/213.webp" alt="Lower eyelid with moderate gland loss: grade 2" loading="lazy" width="640" height="320"><img class="ov" src="assets/img/scale/213m.webp" alt="" loading="lazy" width="640" height="320"></div>
+        <figcaption><span class="grade-pill g2">2</span><span class="gt">⅓ to ⅔ lost</span><span class="gd">Gaps across the gland field</span></figcaption>
+        <div class="scale-stat" data-grade="2"></div>
+      </figure>
+      <figure class="reveal" data-delay="3">
+        <div class="ph"><img src="assets/img/scale/567.webp" alt="Lower eyelid with severe gland loss: grade 3" loading="lazy" width="640" height="320"><img class="ov" src="assets/img/scale/567m.webp" alt="" loading="lazy" width="640" height="320"></div>
+        <figcaption><span class="grade-pill g3">3</span><span class="gt">More than ⅔ lost</span><span class="gd">The rarest grade</span></figcaption>
+        <div class="scale-stat" data-grade="3"></div>
+      </figure>
+    </div>
+    <div class="toolbar-inline">
+      <div class="seg" role="group" aria-label="Image layer" id="scaleSel">
+        <button type="button" aria-pressed="false" data-v="ir">Infrared</button>
+        <button type="button" aria-pressed="true" data-v="ov">Human labels</button>
+      </div>
+      <span class="src">Bars: mean MG ratio of all images with that consensus grade, from the released masks</span>
+    </div>
+
+    <article class="card stripes-card reveal">
+      <div class="card-head">
+        <div><h3 class="card-title">Disagreement is data</h3><p class="card-sub">Each column is one of the 941 fully graded images, each row one reading. MGD-1K ships all six readings alongside the consensus, so you can model the uncertainty too.</p></div>
+        <div class="seg" role="group" aria-label="Stripes view" id="stripeMode"><button type="button" aria-pressed="true" data-v="all">All readings</button><button type="button" aria-pressed="false" data-v="diff">Only disagreements</button></div>
+      </div>
+      <div class="stripes-legend">
+        <span class="ordinal-key" aria-hidden="true">Meiboscore
+          <i class="g0"></i><span>0</span><i class="g1"></i><span>1</span><i class="g2"></i><span>2</span><i class="g3"></i><span>3</span>
+        </span>
+        <span class="src">Hover a column to see the image · click to open it</span>
+      </div>
+      <div class="stripes"><canvas id="stripes" role="img" aria-label="Meiboscores from six readings of 941 images, sorted by consensus grade. Within every consensus group, individual readings frequently differ by one grade, and occasionally by two or more."></canvas></div>
+    </article>
+
+    <div class="agree-grid">
+      <article class="card reveal">
+        <h3 class="card-title">Agreement (κ)</h3>
+        <p class="card-sub">As reported in the paper, on the Landis–Koch bands. Each expert was moderately to substantially consistent with themselves; the two experts agreed much less with each other.</p>
+        <div class="kappa" id="kappa"></div>
+        <div class="kappa-ticks" aria-hidden="true"><span>slight</span><span>fair</span><span>moderate</span><span>substan&shy;tial</span><span>almost perfect</span></div>
+      </article>
+      <article class="card reveal" data-delay="1">
+        <h3 class="card-title">Expert 1 vs Expert 2</h3>
+        <div class="headline-num num">53.4%<small>exact agreement</small></div>
+        <div class="cm" id="cmHuman"></div>
+        <div class="cm-axes"><span>rows: Expert 2</span><span>columns: Expert 1</span></div>
+        <p class="caption tight">% of the 189 fully graded validation images (paper, Suppl. Fig. 4).</p>
+      </article>
+      <article class="card game reveal" data-delay="2" id="game">
+        <h3 class="card-title">Grade it yourself</h3>
+        <p class="card-sub">Pick a meiboscore, then see how the two experts graded the same image across their three rounds.</p>
+        <div class="game__img"><img id="gameImg" alt="" width="320" height="160"><img id="gameOv" class="ov" alt="" width="320" height="160"></div>
+        <div class="game__pick" role="group" aria-label="Your meiboscore">
+          <button type="button" class="gbtn g0" data-g="0">0</button><button type="button" class="gbtn g1" data-g="1">1</button><button type="button" class="gbtn g2" data-g="2">2</button><button type="button" class="gbtn g3" data-g="3">3</button>
+        </div>
+        <div class="game__out" id="gameOut" aria-live="polite"></div>
+        <div class="game__foot"><label class="chk"><input type="checkbox" id="gameLabels" checked> show human labels</label><button type="button" class="ex-reset" id="gameNext">Next image →</button></div>
+      </article>
+    </div>
+
+    <article class="card ratio-card reveal">
+      <div class="card-head">
+        <div><h3 class="card-title">The masks agree with the grades</h3><p class="card-sub">MG ratio (gland area ÷ eyelid area) for all 1,000 images, from the released masks, falls steadily as the consensus grade rises in both lids. Each dot is one image; click to open it.</p></div>
+        <span class="keys"><span class="key"><i class="dot-u"></i>Upper lid · 467</span><span class="key"><i class="dot-l"></i>Lower lid · 533</span><span class="key"><i class="mean"></i>mean</span></span>
+      </div>
+      <div class="ratio-scroll"><div class="ratio-wrap" id="ratio" role="img" aria-label="Strip plot of MG ratio by consensus meiboscore. Upper-lid means fall from 33% at grade 0 to 18% at grade 3; lower-lid means fall from 39% to 20%."></div></div>
+      <p class="caption">From the released masks (thresholded at 128) the mean MG ratio is 27.3 ± 6.9% for upper lids and 34.7 ± 7.5% for lower lids. The paper reports 26.2 ± 5.8% and 32.3 ± 7.5% for the same images (Suppl. Fig. 3); the gap probably reflects mask post‑processing and thresholding.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ====================================================== 04 EXPLORE -->
+<section class="section explorer t-gray" data-theme="light" id="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Explore</div>
+        <h2 class="sec-title reveal" id="explore-title">All 1,000 images. <em>Right here.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">Filter by lid, eye, grade or how much the experts disagreed. Open any image to zoom into its human labels and see every reading. Each view has its own shareable link.</p>
+    </div>
+
+    <div class="ex-bar" id="exBar">
+      <button type="button" class="btn btn--ghost btn--sm ex-toggle" id="exToggle" aria-expanded="false" aria-controls="exFilters"><svg><use href="#i-filter"/></svg>Filters<span id="exActive"></span></button>
+      <div class="ex-filters" id="exFilters">
+        <div class="ex-group"><span class="lab" id="lab-lid">Lid</span>
+          <div class="seg" role="group" aria-labelledby="lab-lid" data-filter="lid">
+            <button type="button" aria-pressed="true" data-v="">All</button><button type="button" aria-pressed="false" data-v="U">Upper</button><button type="button" aria-pressed="false" data-v="L">Lower</button>
+          </div>
+        </div>
+        <div class="ex-group"><span class="lab" id="lab-eye">Eye</span>
+          <div class="seg" role="group" aria-labelledby="lab-eye" data-filter="eye">
+            <button type="button" aria-pressed="true" data-v="">Both</button><button type="button" aria-pressed="false" data-v="OD">Right</button><button type="button" aria-pressed="false" data-v="OS">Left</button>
+          </div>
+        </div>
+        <div class="ex-group"><span class="lab" id="lab-gt">Grade</span>
+          <div class="chips" role="group" aria-labelledby="lab-gt" data-filter="gt">
+            <button type="button" class="chip" aria-pressed="false" data-v="0"><i class="g0"></i>0</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="1"><i class="g1"></i>1</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="2"><i class="g2"></i>2</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="3"><i class="g3"></i>3</button>
+          </div>
+        </div>
+        <div class="ex-group"><span class="lab" id="lab-ag">Experts</span>
+          <select class="sel" aria-labelledby="lab-ag" data-filter="agree">
+            <option value="">Any agreement</option>
+            <option value="unanimous">Unanimous (6 / 6)</option>
+            <option value="split">Disagreed by ≥ 2 grades</option>
+            <option value="ug">Marked ungradable</option>
+          </select>
+        </div>
+        <div class="ex-group"><span class="lab" id="lab-split">Split</span>
+          <select class="sel" aria-labelledby="lab-split" data-filter="split">
+            <option value="">All</option>
+            <option value="test">Validation (200)</option>
+            <option value="train">Training (800)</option>
+          </select>
+        </div>
+      </div>
+      <div class="ex-meta">
+        <span class="ex-count" id="exCount" aria-live="polite"><b>1,000</b> of 1,000 images</span>
+        <div class="ex-tools">
+          <button type="button" class="btn btn--sm btn--ghost ex-dl" id="exDl" aria-expanded="false" aria-controls="builder"><svg><use href="#i-down"/></svg>Download these <span id="exDlN" class="num">1,000</span></button>
+          <button type="button" class="ex-reset" id="exReset">Reset</button>
+          <label class="visually-hidden" for="exSort">Sort images</label>
+          <select class="sel" id="exSort">
+            <option value="mixed">Sort: mixed</option>
+            <option value="id">File order</option>
+            <option value="ratio-desc">MG ratio · high → low</option>
+            <option value="ratio-asc">MG ratio · low → high</option>
+            <option value="grade-desc">Grade · severe first</option>
+            <option value="spread">Most disputed first</option>
+          </select>
+          <div class="seg" role="group" aria-label="Tile view">
+            <button type="button" aria-pressed="false" data-view="ir">Infrared</button><button type="button" aria-pressed="true" data-view="ov">Human labels</button>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="card builder" id="builder" hidden>
+      <div>
+        <h3 class="card-title">Download the images that match your filters</h3>
+        <p class="card-sub">Your browser fetches these files from the dataset repository and packs them into one ZIP, with a <code>grades.csv</code> for exactly these images. Change the filters above to change what goes in. For everything, use the full‑dataset ZIP.</p>
+        <div class="opts">
+          <label><input type="checkbox" value="ir" checked> Infrared images</label>
+          <label><input type="checkbox" value="mg" checked> Gland masks</label>
+          <label><input type="checkbox" value="lid" checked> Eyelid masks</label>
+          <label><input type="checkbox" value="csv" checked> grades.csv</label>
+        </div>
+        <div class="sum" id="buildSum"></div>
+      </div>
+      <div class="builder__acts">
+        <button class="btn btn--primary" type="button" id="buildBtn"><svg><use href="#i-down"/></svg>Build ZIP</button>
+        <button class="ex-reset" type="button" id="builderClose">Close</button>
+      </div>
+      <div class="progress" id="buildProg" role="progressbar" aria-label="ZIP build progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    </div>
+
+    <ul class="grid" id="grid" aria-label="Dataset images"></ul>
+    <div class="ex-more"><button class="btn btn--ghost" id="exMore" type="button">Show more</button></div>
+    <noscript><p class="ex-empty">The explorer needs JavaScript. You can browse the files directly on <a href="https://github.com/MGD1K/MGD1k">GitHub</a>.</p></noscript>
   </div>
 </section>
-  
 
-  <section class="u-align-center u-clearfix u-grey-5 u-section-3" id="DownloadDataset">
-    <div class="u-clearfix u-sheet">
-      <!-- <h5 class="u-text u-text-1">Dataset and reference will be available after publication.</h5> -->
-      <h1 class="u-text u-text-2">Download MGD-1k Dataset</h1>
-      <a href="https://github.com/MGD1K/MGD1k/tree/main/Expore%20MGD1k%20Dataset/Original%20Images"
-        class="u-btn u-btn-round u-button-style u-hover-palette-1-light-2 u-palette-1-base u-radius-2 u-btn-1">Download
-        1000 Infrared Image&nbsp;<span class="u-icon"><svg xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve" class="u-svg-content"
-            viewBox="0 0 512 512" x="0px" y="0px" style="width: 1em; height: 1em;">
-            <path
-              d="M506.134,241.843c-0.006-0.006-0.011-0.013-0.018-0.019l-104.504-104c-7.829-7.791-20.492-7.762-28.285,0.068 c-7.792,7.829-7.762,20.492,0.067,28.284L443.558,236H20c-11.046,0-20,8.954-20,20c0,11.046,8.954,20,20,20h423.557 l-70.162,69.824c-7.829,7.792-7.859,20.455-0.067,28.284c7.793,7.831,20.457,7.858,28.285,0.068l104.504-104 c0.006-.006,0.011-.013,0.018-.019C513.968,262.339,513.943,249.635,506.134,241.843z">
-            </path>
-          </svg><img></span>
+<!-- ====================================================== 05 DOWNLOAD -->
+<section class="section t-light" data-theme="light" id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Download</div>
+        <h2 class="sec-title reveal" id="download-title">Take the whole dataset. <em>One click.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">Every button in this section saves a file and states its format and size. To look before you download, use the <a href="#explore">explorer</a>.</p>
+    </div>
+
+    <article class="dl-hero reveal">
+      <div class="dl-hero__copy">
+        <span class="label">Recommended</span>
+        <h3>Download the full dataset</h3>
+        <ul class="dl-hero__list">
+          <li><b class="num">1,000</b> infrared images <span>JPG</span></li>
+          <li><b class="num">1,000</b> gland masks <span>PNG</span></li>
+          <li><b class="num">1,000</b> eyelid masks <span>PNG</span></li>
+          <li><b class="num">6×</b> meiboscore readings + split list <span>XLSX · CSV · TXT</span></li>
+        </ul>
+      </div>
+      <div class="dl-hero__action">
+        <a class="btn btn--xl btn--primary btn--block" href="https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip">
+          <span class="btn__icon"><svg><use href="#i-down"/></svg></span>
+          <span class="btn__text">Download full dataset<span class="btn__meta">ZIP · 153 MB</span></span>
+        </a>
+        <button class="btn btn--ghost btn--block" type="button" data-copy="git clone https://github.com/MGD1K/MGD1k.git"><svg><use href="#i-copy"/></svg>or copy <span class="mono">git clone</span></button>
+        <p class="dl-hero__note">A ZIP of the GitHub repository; unzips to <span class="mono">MGD1k-main/</span>. Inside, the three per‑component ZIPs appear as small pointer files; every image, mask and grade file is included unzipped.</p>
+      </div>
+      <div class="dl-hero__art" aria-hidden="true">
+        <img src="assets/thumbs/346m.webp" alt="" width="320" height="160"><img src="assets/thumbs/150m.webp" alt="" width="320" height="160"><img src="assets/thumbs/213m.webp" alt="" width="320" height="160">
+      </div>
+    </article>
+
+    <h3 class="sub-title reveal">Or a single component</h3>
+    <div class="manifest-wrap reveal">
+      <table class="manifest">
+        <caption class="visually-hidden">Dataset components</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col">SHA‑256</th><th scope="col"><span class="visually-hidden">Download</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-k="Component"><div class="comp"><img src="assets/img/comp-ir.webp" alt="" loading="lazy" width="240" height="120"><span><b>Infrared images</b><small>Original Images/</small></span></div></td>
+            <td data-k="Contents">1,000 reflected‑IR captures, 1280 × 640</td>
+            <td data-k="Format" class="mono">JPG</td>
+            <td data-k="Size" class="mono num">121.8 MB</td>
+            <td data-k="SHA‑256" class="mono muted">built on demand</td>
+            <td><div class="acts"><button class="btn btn--sm btn--ghost" type="button" data-build="ir"><svg><use href="#i-down"/></svg>ZIP <span class="meta">built in browser</span></button></div></td>
+          </tr>
+          <tr>
+            <td data-k="Component"><div class="comp"><img src="assets/img/comp-mg.webp" alt="" loading="lazy" width="240" height="120"><span><b>Gland masks <span class="by">human</span></b><small>Meibomian Gland Labels/</small></span></div></td>
+            <td data-k="Contents">1,000 hand‑traced gland masks, aligned to the images</td>
+            <td data-k="Format" class="mono">PNG · 8‑bit</td>
+            <td data-k="Size" class="mono num">24.4 MB</td>
+            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="efdaf8fce332212cbd0970feb7aca581917e2c688a0b7f8e5ddd6243e8f52b38" title="Copy SHA-256">efdaf8fc…f52b38</button></td>
+            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+          </tr>
+          <tr>
+            <td data-k="Component"><div class="comp"><img src="assets/img/comp-lid.webp" alt="" loading="lazy" width="240" height="120"><span><b>Eyelid masks <span class="by">human</span></b><small>Eyelid Lebels/</small></span></div></td>
+            <td data-k="Contents">1,000 hand‑traced tarsal‑region masks</td>
+            <td data-k="Format" class="mono">PNG · 8‑bit</td>
+            <td data-k="Size" class="mono num">6.8 MB</td>
+            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="9c6cfb21daa8f0c4a6f24167917fc65570d179f9016b58cfdac4bda5d67a3e91" title="Copy SHA-256">9c6cfb21…a3e91</button></td>
+            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+          </tr>
+          <tr>
+            <td data-k="Component"><div class="comp"><span class="comp-grades" aria-hidden="true"><i class="g0"></i><i class="g1"></i><i class="g1"></i><i class="g2"></i><i class="g1"></i><i class="g3"></i></span><span><b>Meiboscores <span class="by">human</span></b><small>Graded Meiboscore/</small></span></div></td>
+            <td data-k="Contents">6 readings + consensus (XLSX), consensus (CSV), 200‑image validation list (TXT)</td>
+            <td data-k="Format" class="mono">XLSX · CSV · TXT</td>
+            <td data-k="Size" class="mono num">56 KB</td>
+            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="11d5e5d5d837397f176067d88c95492ce9c1fed261eeb8bb4bd49c47e1902fbf" title="Copy SHA-256">11d5e5d5…902fbf</button></td>
+            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <h3 class="sub-title reveal">Datasheet</h3>
+    <dl class="card datasheet reveal">
+      <div><dt>Modality</dt><dd><strong>Non‑contact reflected infrared</strong> meibography of the everted eyelid; no transillumination.</dd></div>
+      <div><dt>Device</dt><dd>LipiView II Ocular Surface Interferometer (Johnson &amp; Johnson, Jacksonville, FL); one examiner.</dd></div>
+      <div><dt>Site &amp; period</dt><dd>Yeouido St. Mary's Hospital, Seoul · <strong>Apr 2019 – Apr 2020</strong>.</dd></div>
+      <div><dt>Labels</dt><dd>Gland and eyelid masks traced by hand in Photoshop by investigators under an MGD specialist's supervision; about 12–25 min per image, plus revisions.</dd></div>
+      <div><dt>Grading</dt><dd>Arita meiboscore <strong>0–3</strong>. Two MGD experts × three rounds, random order, ≥ 1 week apart; graders could not share results (Labelbox).</dd></div>
+      <div><dt>Ethics</dt><dd>IRB‑approved retrospective study (Yeouido St. Mary's Hospital, SC20RISE0063), Declaration of Helsinki. Names and personal identifiers were removed before grading; images keep the device's burned‑in exam date stamp.</dd></div>
+      <div><dt>Files</dt><dd>1280 × 640 JPG images · 8‑bit greyscale PNG masks with soft edges (0 = background; threshold at 128) · XLSX + CSV grades.</dd></div>
+      <div><dt>Split</dt><dd>800 training / <strong>200 validation</strong> images (82 upper, 118 lower), as in the paper. The split is by image: most validation IDs also occur in training, so split by the numeric ID for new benchmarks.</dd></div>
+      <div><dt>Intended use</dt><dd>Research on meibomian‑gland segmentation, dropout quantification and meiboscore prediction.</dd></div>
+    </dl>
+
+    <div class="docs">
+      <article class="card reveal">
+        <h3 class="card-title">Layout &amp; naming</h3>
+<pre class="tree"><span class="d">MGD1k/</span>
+├─ <span class="d">Expore MGD1k Dataset/</span>
+│  ├─ <span class="d">Original Images/</span>          <span class="c">1,000 × .JPG</span>
+│  ├─ <span class="d">Meibomian Gland Labels/</span>   <span class="c">1,000 × .png</span>
+│  ├─ <span class="d">Eyelid Lebels/</span>            <span class="c">1,000 × .png</span>
+│  └─ <span class="d">Graded Meiboscore/</span>        <span class="c">.xlsx · .csv · .txt</span>
+└─ <span class="d">Download Dataset by Category/</span>  <span class="c">3 × .zip</span></pre>
+        <dl class="dict">
+          <dt>DMI_OD_…</dt><dd>OD = right eye, OS = left eye</dd>
+          <dt>…_UPPER_…</dt><dd>UPPER or LOWER eyelid</dd>
+          <dt>…_IR_&lt;id&gt;</dt><dd>Numeric ID shared by up to four images (both eyes × both lids); treat it as the subject key when splitting</dd>
+          <dt>O1R1…O1R3</dt><dd>Expert 1, rounds 1–3 (blank = marked ungradable)</dd>
+          <dt>O2R1…O2R3</dt><dd>Expert 2, rounds 1–3</dd>
+          <dt>Ground Truth</dt><dd>Consensus: available grades averaged, rounded half up</dd>
+        </dl>
+        <p class="note">Folder names keep their original spellings (<code>Expore</code>, <code>Lebels</code>) so existing scripts keep working. Images are <code>.JPG</code> (one is <code>.jpg</code>); each mask shares its image's name with a <code>.png</code> extension.</p>
+      </article>
+      <article class="card reveal" data-delay="1">
+        <h3 class="card-title">Load it</h3>
+        <div class="code-tabs seg" role="tablist" aria-label="Code examples" id="codeTabs">
+          <button type="button" role="tab" aria-selected="true" aria-controls="code-py" id="tab-py">Python</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="code-torch" id="tab-torch">PyTorch</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="code-sh" id="tab-sh">Shell</button>
+        </div>
+        <div class="code" role="tabpanel" id="code-py" aria-labelledby="tab-py">
+          <button class="icon-btn copy copy-code" type="button" aria-label="Copy code"><svg><use href="#i-copy"/></svg></button>
+<pre><span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">import</span> numpy <span class="k">as</span> np, openpyxl
+<span class="k">from</span> PIL <span class="k">import</span> Image
+
+root = Path(<span class="s">"MGD1k/Expore MGD1k Dataset"</span>)
+sheet = openpyxl.load_workbook(root / <span class="s">"Graded Meiboscore/6 Round Meiboscore by MGD Experts.xlsx"</span>)[<span class="s">"Main"</span>]
+
+<span class="k">for</span> no, name, *rounds, consensus <span class="k">in</span> sheet.iter_rows(min_row=<span class="s">2</span>, values_only=<span class="k">True</span>):
+    stem = Path(name).stem
+    image = np.array(Image.open(next((root / <span class="s">"Original Images"</span>).glob(stem + <span class="s">".*"</span>))).convert(<span class="s">"L"</span>))
+    glands = np.array(Image.open(root / <span class="s">"Meibomian Gland Labels"</span> / name)) &gt;= <span class="s">128</span>   <span class="c"># soft edges: threshold</span>
+    eyelid = np.array(Image.open(root / <span class="s">"Eyelid Lebels"</span> / name)) &gt;= <span class="s">128</span>
+    mg_ratio = (glands &amp; eyelid).sum() / eyelid.sum()   <span class="c"># gland area ÷ lid area</span>
+    <span class="f">print</span>(stem, consensus, rounds, <span class="f">f"</span>{mg_ratio:.1%}<span class="f">"</span>)</pre>
+        </div>
+        <div class="code" role="tabpanel" id="code-torch" aria-labelledby="tab-torch" hidden>
+          <button class="icon-btn copy copy-code" type="button" aria-label="Copy code"><svg><use href="#i-copy"/></svg></button>
+<pre><span class="k">import</span> csv, torch
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> PIL <span class="k">import</span> Image
+<span class="k">from</span> torchvision.transforms.functional <span class="k">import</span> to_tensor
+
+<span class="k">class</span> <span class="f">MGD1K</span>(torch.utils.data.Dataset):
+    <span class="c">"""Yields (image, gland_mask, eyelid_mask, meiboscore)."""</span>
+    <span class="k">def</span> <span class="f">__init__</span>(self, root=<span class="s">"MGD1k/Expore MGD1k Dataset"</span>):
+        self.root = Path(root)
+        scores = self.root / <span class="s">"Graded Meiboscore/Images with Meiboscore.csv"</span>  <span class="c"># no header</span>
+        self.items = [(Path(n).stem, <span class="f">int</span>(g)) <span class="k">for</span> n, g <span class="k">in</span> csv.reader(<span class="f">open</span>(scores))]
+        self.images = {p.stem: p <span class="k">for</span> p <span class="k">in</span> (self.root / <span class="s">"Original Images"</span>).iterdir()}
+
+    <span class="k">def</span> <span class="f">__len__</span>(self): <span class="k">return</span> <span class="f">len</span>(self.items)
+
+    <span class="k">def</span> <span class="f">__getitem__</span>(self, i):
+        stem, grade = self.items[i]
+        img = to_tensor(Image.open(self.images[stem]).convert(<span class="s">"L"</span>))
+        mg  = to_tensor(Image.open(self.root / <span class="s">"Meibomian Gland Labels"</span> / <span class="f">f"</span>{stem}<span class="f">.png"</span>)) &gt;= <span class="s">.5</span>
+        lid = to_tensor(Image.open(self.root / <span class="s">"Eyelid Lebels"</span> / <span class="f">f"</span>{stem}<span class="f">.png"</span>)) &gt;= <span class="s">.5</span>
+        <span class="k">return</span> img, mg.float(), lid.float(), grade</pre>
+        </div>
+        <div class="code" role="tabpanel" id="code-sh" aria-labelledby="tab-sh" hidden>
+          <button class="icon-btn copy copy-code" type="button" aria-label="Copy code"><svg><use href="#i-copy"/></svg></button>
+<pre><span class="c"># everything (images, masks, grades)</span>
+git clone https://github.com/MGD1K/MGD1k.git
+
+<span class="c"># or a single component</span>
+curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"</span>
+curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"</span>
+curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"</span>
+
+<span class="c"># verify</span>
+sha256sum *.zip</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== 06 BASELINES -->
+<section class="section t-dark" data-theme="dark" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Baselines</div>
+        <h2 class="sec-title reveal" id="ai-title">What the labels <em>make possible.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">The accompanying <a href="https://doi.org/10.1016/j.jtos.2022.06.006" target="_blank" rel="noopener">paper</a> trained two U‑Nets (ResNet‑34 encoders) on these labels for glands and eyelid, a meiboscore classifier on top, and a GAN that removes glare. Throughout, <span class="c-ember">ember</span> is human and <span class="c-cyan">cyan</span> is model output.</p>
+    </div>
+
+    <div class="duo">
+      <div class="duo-col">
+      <article class="card reveal">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Human vs model segmentation</h3>
+            <div class="keys" style="margin-top:8px"><span class="key"><i class="ember"></i>investigator only</span><span class="key"><i class="cyan"></i>model only</span><span class="key"><i class="white"></i>both agree</span></div>
+          </div>
+          <div class="seg-row">
+            <div class="seg" role="group" aria-label="Eyelid" id="blendLid"><button type="button" aria-pressed="true" data-v="U">Upper</button><button type="button" aria-pressed="false" data-v="L">Lower</button></div>
+            <div class="seg" role="group" aria-label="Show" id="blendShow"><button type="button" aria-pressed="false" data-v="human">Human</button><button type="button" aria-pressed="false" data-v="ai">Model</button><button type="button" aria-pressed="true" data-v="both">Both</button></div>
+          </div>
+        </div>
+        <div class="blend" id="blend" data-show="both">
+          <img class="base" src="assets/img/cmp-U-ir.webp" alt="Infrared image of an upper eyelid (paper Fig. 6)" width="1024" height="512" loading="lazy">
+          <img class="ov human" src="assets/img/cmp-U-human.webp" alt="" width="1024" height="512" loading="lazy">
+          <img class="ov ai" src="assets/img/cmp-U-ai.webp" alt="" width="1024" height="512" loading="lazy">
+        </div>
+        <p class="caption" id="blendCap"></p>
+      </article>
+      <article class="card glare-card reveal">
+      <div class="card-head">
+        <div><h3 class="card-title">Glare removal</h3><p class="card-sub">A GAN inpaints specular reflections; model‑measured MG area (p = 0.689) and ratio (p = 0.255) showed no significant difference between original and corrected images. Model output, not part of the released labels. Drag to compare.</p></div>
+        <div class="seg" role="group" aria-label="Example" id="glareSel"><button type="button" aria-pressed="true" data-v="1">Example 1</button><button type="button" aria-pressed="false" data-v="2">Example 2</button></div>
+      </div>
+      <div class="slider" id="glare">
+        <img class="before" src="assets/img/glare-1A.webp" alt="Original meibography image with bright specular reflections" loading="lazy" width="647" height="204">
+        <img class="after" src="assets/img/glare-1B.webp" alt="Same image after reflection removal" loading="lazy" width="646" height="204">
+        <span class="lbl l">Original</span><span class="lbl r">Glare removed</span>
+        <span class="handle" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparison position">
+      </div>
+    </article>
+      </div>
+      <article class="card reveal" data-delay="1">
+        <div class="metric-list">
+          <div class="metric">
+            <h3 class="card-title">Gland segmentation</h3>
+            <p class="card-sub">Mean IoU on the 200 validation images.</p>
+            <div class="mrow"><span class="c-cyan">Model vs one investigator</span><b class="num c-cyan">67.6%</b></div>
+            <div class="mrow"><span class="c-ember">Investigator vs investigator</span><b class="num c-ember">64.0%</b></div>
+            <div class="units" id="units" aria-hidden="true"></div>
+            <p class="card-sub" style="margin-top:8px">On <b>167</b> of 200 images, the model's IoU with a human tracing was higher than the IoU between the two human tracings. About 0.3 s per mask.</p>
+          </div>
+          <div class="metric">
+            <h3 class="card-title">Meiboscore, exact agreement</h3>
+            <div class="hbars">
+              <div class="hbar"><div class="lab"><span>Model vs consensus <span class="src">· MGD-1K validation</span></span><b>73.0%</b></div><div class="track"><div class="fill ai" style="width:73.01%"></div></div></div>
+              <div class="hbar"><div class="lab"><span>Expert 1 vs Expert 2</span><b>53.4%</b></div><div class="track"><div class="fill human" style="width:53.44%"></div></div></div>
+              <div class="hbar"><div class="lab"><span>Model vs consensus <span class="src">· 600 external images</span></span><b>59.2%</b></div><div class="track"><div class="fill ai" style="width:59.17%"></div></div></div>
+              <div class="hbar"><div class="lab"><span>Expert 3 vs Expert 4 <span class="src">· external</span></span><b>53.7%</b></div><div class="track"><div class="fill human" style="width:53.67%"></div></div></div>
+            </div>
+            <p class="caption tight">Not like‑for‑like: the model is scored against the consensus it was trained to predict, the experts against each other. Always answering "grade 1" would match the consensus on 66.1% (validation) and 64.7% (external) of images.</p>
+            <details class="cm-details">
+              <summary>Model vs consensus confusion matrix</summary>
+              <div class="cm" id="cmAI"></div>
+              <div class="cm-axes"><span>rows: model</span><span>columns: consensus</span></div>
+            </details>
+          </div>
+        </div>
+      </article>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ====================================================== IN THE NEWS -->
+<section class="section t-gray" data-theme="light" id="news" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">In the news</div>
+        <h2 class="sec-title reveal" id="news-title">Covered across Korea. <em>And beyond.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">The study behind MGD-1K appeared in 39 news articles and press releases, most of them in August 2022: from Yonhap News Agency and the Electronic Times to Dong‑A Science, and <i>Ophthalmology Advisor</i> in the US.</p>
+    </div>
+    <div class="press-grid">
+      <a class="card press-card reveal" href="https://www.gist.ac.kr/en/html/sub06/060202.html?mode=V&amp;no=206210" target="_blank" rel="noopener">
+        <span class="meta"><b>GIST Newsroom</b><time datetime="2022-08-11">11 Aug 2022</time></span>
+        <h3>Professor Euiheon Chung's joint team quantifies eyelid meibomian‑gland loss with AI</h3>
+        <p>The official release: 1,000 images from Yeouido St. Mary's, published openly at mgd1k.github.io, and an external check on 600 Korea University Ansan images.</p>
+        <span class="go">Read the release ›</span>
       </a>
-      <a href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"
-        class="u-btn u-btn-round u-button-style u-hover-palette-1-light-2 u-palette-1-base u-radius-2 u-btn-2">Download
-        1000 MG Mask&nbsp;<span class="u-icon"><svg xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve" class="u-svg-content"
-            viewBox="0 0 512 512" x="0px" y="0px" style="width: 1em; height: 1em;" id="svg-d1f2">
-            <path
-              d="M506.134,241.843c-0.006-0.006-0.011-0.013-0.018-0.019l-104.504-104c-7.829-7.791-20.492-7.762-28.285,0.068 c-7.792,7.829-7.762,20.492,0.067,28.284L443.558,236H20c-11.046,0-20,8.954-20,20c0,11.046,8.954,20,20,20h423.557 l-70.162,69.824c-7.829,7.792-7.859,20.455-0.067,28.284c7.793,7.831,20.457,7.858,28.285,0.068l104.504-104 c0.006-.006,0.011-.013,0.018-.019C513.968,262.339,513.943,249.635,506.134,241.843z">
-            </path>
-          </svg><img></span>
+      <a class="card press-card reveal" data-delay="1" href="https://www.yna.co.kr/view/AKR20220811065100017" target="_blank" rel="noopener">
+        <span class="meta"><b>Yonhap News</b><time datetime="2022-08-11">11 Aug 2022</time></span>
+        <h3>AI technology developed to diagnose dry eye by reading eyelid images</h3>
+        <p class="ko" lang="ko">눈꺼풀 사진 판독으로 안구건조증 진단 AI 기술 개발</p>
+        <p>Korea's national wire service reported 73.0% agreement with the expert consensus versus 53.4% between the two specialists.</p>
+        <span class="go">Read in Korean ›</span>
       </a>
-      <a href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"
-        class="u-btn u-btn-round u-button-style u-hover-palette-1-light-2 u-palette-1-base u-radius-2 u-btn-3">Download
-        1000 eyelid Mask&nbsp;<span class="u-icon"><svg xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve" class="u-svg-content"
-            viewBox="0 0 512 512" x="0px" y="0px" style="width: 1em; height: 1em;" id="svg-9abe">
-            <path
-              d="M506.134,241.843c-0.006-0.006-0.011-0.013-0.018-0.019l-104.504-104c-7.829-7.791-20.492-7.762-28.285,0.068 c-7.792,7.829-7.762,20.492,0.067,28.284L443.558,236H20c-11.046,0-20,8.954-20,20c0,11.046,8.954,20,20,20h423.557 l-70.162,69.824c-7.829,7.792-7.859,20.455-0.067,28.284c7.793,7.831,20.457,7.858,28.285,0.068l104.504-104 c0.006-.006,0.011-.013,0.018-.019C513.968,262.339,513.943,249.635,506.134,241.843z">
-            </path>
-          </svg><img></span>
+      <a class="card press-card reveal" data-delay="2" href="https://www.etnews.com/20220811000001" target="_blank" rel="noopener">
+        <span class="meta"><b>Electronic Times</b><time datetime="2022-08-11">11 Aug 2022</time></span>
+        <h3>AI diagnoses dry, gritty dry eye faster and more accurately than doctors</h3>
+        <p class="ko" lang="ko">건조하고 뻑뻑한 안구건조증 의사보다 빠르게 정확한 AI 진단 기술 개발</p>
+        <p>Carried the GIST release nearly in full, including the open data, both professors' quotes and a photo of Ripon Kumar Saha.</p>
+        <span class="go">Read in Korean ›</span>
       </a>
-      <a href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"
-        class="u-btn u-btn-round u-button-style u-hover-palette-1-light-2 u-palette-1-base u-radius-2 u-btn-4">Download
-        Graded Meiboscore<span class="u-icon"><svg xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve" class="u-svg-content"
-            viewBox="0 0 512 512" x="0px" y="0px" style="width: 1em; height: 1em;" id="svg-14a7">
-            <path
-              d="M506.134,241.843c-0.006-0.006-0.011-0.013-0.018-0.019l-104.504-104c-7.829-7.791-20.492-7.762-28.285,0.068 c-7.792,7.829-7.762,20.492,0.067,28.284L443.558,236H20c-11.046,0-20,8.954-20,20c0,11.046,8.954,20,20,20h423.557 l-70.162,69.824c-7.829,7.792-7.859,20.455-0.067,28.284c7.793,7.831,20.457,7.858,28.285,0.068l104.504-104 c0.006-.006,0.011-.013,0.018-.019C513.968,262.339,513.943,249.635,506.134,241.843z">
-            </path>
-          </svg><img></span>
+      <a class="card press-card reveal" href="https://www.dongascience.com/en/news/55776" target="_blank" rel="noopener">
+        <span class="meta"><b>Dong‑A Science</b><time datetime="2022-08-12">12 Aug 2022</time></span>
+        <h3>AI for diagnosing dry eye syndrome</h3>
+        <p>Korea's leading science magazine framed it as turning a clinician's subjective reading into a quantitative analysis, and linked the dataset.</p>
+        <span class="go">Read in English ›</span>
       </a>
-      <a href="https://github.com/MGD1K/MGD1k/tree/main/Expore%20MGD1k%20Dataset"
-        class="u-btn u-btn-round u-button-style u-hover-palette-1-light-2 u-palette-1-base u-radius-2 u-btn-5">Download
-        Full dataset&nbsp;<span class="u-icon"><svg xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve" class="u-svg-content"
-            viewBox="0 0 512 512" x="0px" y="0px" style="width: 1em; height: 1em;" id="svg-65ed">
-            <path
-              d="M506.134,241.843c-0.006-0.006-0.011-0.013-0.018-0.019l-104.504-104c-7.829-7.791-20.492-7.762-28.285,0.068 c-7.792,7.829-7.762,20.492,0.067,28.284L443.558,236H20c-11.046,0-20,8.954-20,20c0,11.046,8.954,20,20,20h423.557 l-70.162,69.824c-7.829,7.792-7.859,20.455-0.067,28.284c7.793,7.831,20.457,7.858,28.285,0.068l104.504-104 c0.006-.006,0.011-.013,0.018-.019C513.968,262.339,513.943,249.635,506.134,241.843z">
-            </path>
-          </svg><img></span>
+      <a class="card press-card reveal" data-delay="1" href="https://www.aitimes.com/news/articleView.html?idxno=146336" target="_blank" rel="noopener">
+        <span class="meta"><b>AI Times</b><time datetime="2022-08-11">11 Aug 2022</time></span>
+        <h3>"Faster and more accurate than doctors": dry eye read by AI</h3>
+        <p class="ko" lang="ko">"의사보다 빠르고 정확하게"…'AI'로 안구건조증 판독</p>
+        <p>The longest feature, with background on dry eye and the meibomian glands and quotes from both professors.</p>
+        <span class="go">Read in Korean ›</span>
+      </a>
+      <a class="card press-card reveal" data-delay="2" href="https://www.ophthalmologyadvisor.com/news/artificial-intelligence-can-analyze-meibography-for-ded/" target="_blank" rel="noopener">
+        <span class="meta"><b>Ophthalmology Advisor</b><time datetime="2022-07-12">12 Jul 2022</time></span>
+        <h3>Deep learning method can diagnose dry eye disease</h3>
+        <p>A US trade outlet summarised the paper itself: MG ratios, 73.0% and 59.2% agreement, and glare removal by GAN.</p>
+        <span class="go">Read in English ›</span>
       </a>
     </div>
-  </section>
-  
-  <section class="u-clearfix u-section-4" id="project-info-section">
-    <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-      <h3 class="u-text u-text-1">Project Members, Institution, and References</h3>
-      <p class="u-text u-text-2">
-        <b>Author:</b> The project was carried out by&nbsp;<a href="riponcs.github.io" target="_blank">Ripon Kumar Saha</a>, A. M. Mahmud Chowdhury, Kyung-Sun Na, Gyu Deok Hwang, <a href="https://sites.google.com/site/hgjeoncv/home?authuser=0" target="_blank">Hae-Gon Jeon</a>, <a href="https://www.peertechz.com/editor/ho-sik-hwang" target="_blank">Ho Sik Hwang</a>, <a href="https://neurophotonics.gist.ac.kr/" target="_blank">Euiheon Chung</a>.<br><br>
-        <b>Institute:</b> GIST | Gwangju Institute of Science and Technology, The Catholic University of Korea, Yeouido St. Mary's Hospital, College of Medicine.<br><br>
-        <b>References of Paper:</b> <a href="https://www.sciencedirect.com/science/article/pii/S1542012422000519" target="_blank">Automated quantification of meibomian gland dropout in infrared meibography using deep learning</a>, The Ocular Surface 2022, CiteScore: 14.1.<br><br>
-        <b>Contact:</b> ripon.ece@gmail.com
-      </p>
-      <b  class="u-text u-text-1", style="margin-top: 0px;">Citation:</b>
-      <!-- <h4 class="u-text u-text-1", style="margin-top: 0px;">Citation</h2> -->
-      <div class="u-text u-text-1" style="text-align: left; background-color: #f2f2f2; padding: 20px; border-radius: 10px; overflow-wrap: break-word; margin-top: 0px; margin-bottom: 40px;">
-        <pre style="margin: 0; font-family: monospace; font-size: 12px; overflow: auto;">@article{saha2022automated,
-          title={Automated quantification of meibomian gland dropout in infrared meibography using deep learning},
-          author={Saha, Ripon Kumar and Chowdhury, AM Mahmud and Na, Kyung-Sun and Hwang, Gyu Deok and Eom, Youngsub and Kim, Jaeyoung and Jeon, Hae-Gon and Hwang, Ho Sik and Chung, Euiheon},
-          journal={The Ocular Surface},
-          volume={26},
-          pages={283--294},
-          year={2022},
-          publisher={Elsevier}
-        }</pre>
+    <div class="press-foot"><a class="btn btn--primary" href="news.html">All 39 articles, with English summaries</a></div>
+  </div>
+</section>
+
+<!-- ====================================================== 07 CITE -->
+<section class="section t-light" data-theme="light" id="cite" aria-labelledby="cite-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">Cite &amp; credits</div>
+        <h2 class="sec-title reveal" id="cite-title">Built on MGD-1K? <em>Please cite it.</em></h2>
+      </div>
+      <p class="sec-lede reveal" data-delay="1">The dataset was released with the paper below. Questions, corrections or results on MGD-1K: <a href="mailto:ripon.ece@gmail.com">ripon.ece@gmail.com</a>, or open an issue on <a href="https://github.com/MGD1K/MGD1k/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+
+    <div class="cite-grid">
+      <article class="card paper-card reveal">
+        <span class="label">Paper</span>
+        <h3>Automated quantification of meibomian gland dropout in infrared meibography using deep learning</h3>
+        <div class="venue"><i>The Ocular Surface</i> 26 (2022) 283–294 · <span class="mono">doi:10.1016/j.jtos.2022.06.006</span></div>
+        <ul class="authors">
+          <li><a href="https://rksaha.com" target="_blank" rel="noopener">Ripon Kumar Saha</a><sup>1</sup></li>
+          <li>A. M. Mahmud Chowdhury<sup>1</sup></li>
+          <li>Kyung‑Sun Na<sup>2</sup></li>
+          <li>Gyu Deok Hwang<sup>2</sup></li>
+          <li>Youngsub Eom<sup>3</sup></li>
+          <li>Jaeyoung Kim<sup>4</sup></li>
+          <li><a href="https://sites.google.com/site/hgjeoncv/home" target="_blank" rel="noopener">Hae‑Gon Jeon</a><sup>5</sup></li>
+          <li>Ho Sik Hwang<sup>2*</sup></li>
+          <li><a href="https://neurophotonics.gist.ac.kr/" target="_blank" rel="noopener">Euiheon Chung</a><sup>1,5*</sup></li>
+        </ul>
+        <ol class="affils">
+          <li><sup>1</sup>Dept. of Biomedical Science and Engineering, Gwangju Institute of Science and Technology (GIST)</li>
+          <li><sup>2</sup>Dept. of Ophthalmology, Yeouido St. Mary's Hospital, College of Medicine, The Catholic University of Korea</li>
+          <li><sup>3</sup>Dept. of Ophthalmology, Korea University College of Medicine</li>
+          <li><sup>4</sup>Dept. of Ophthalmology, Chungnam National University School of Medicine</li>
+          <li><sup>5</sup>AI Graduate School, GIST · <sup>*</sup>corresponding authors</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn--sm btn--ghost" href="https://doi.org/10.1016/j.jtos.2022.06.006" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Journal</a>
+          <a class="btn btn--sm btn--ghost" href="https://arxiv.org/abs/2205.15543" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>arXiv preprint</a>
+          <a class="btn btn--sm btn--ghost" href="https://arxiv.org/pdf/2205.15543" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>PDF</a>
+        </div>
+      </article>
+
+      <article class="card bib-card reveal" data-delay="1">
+        <div class="card-head"><h3 class="card-title">BibTeX</h3><button class="btn btn--sm btn--ghost" type="button" data-copy-from="bibtex"><svg><use href="#i-copy"/></svg>Copy</button></div>
+        <pre class="bib" id="bibtex">@article{saha2022automated,
+  title   = {Automated quantification of meibomian gland dropout in infrared meibography using deep learning},
+  author  = {Saha, Ripon Kumar and Chowdhury, A. M. Mahmud and Na, Kyung-Sun and Hwang, Gyu Deok and Eom, Youngsub and Kim, Jaeyoung and Jeon, Hae-Gon and Hwang, Ho Sik and Chung, Euiheon},
+  journal = {The Ocular Surface},
+  volume  = {26},
+  pages   = {283--294},
+  year    = {2022},
+  doi     = {10.1016/j.jtos.2022.06.006},
+  publisher = {Elsevier}
+}</pre>
+        <p class="caption">Supported by the GIST Research Institute, the National Research Foundation of Korea, the Korea Medical Device Development Fund and the Korea Health Industry Development Institute; full grant list in the paper.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="footer t-gray" data-theme="light">
+  <div class="wrap">
+    <div class="footer__credit">
+      <img class="footer__photo" src="assets/img/ripon.webp" alt="" width="256" height="256" loading="lazy">
+      <p><b>Ripon Kumar Saha</b>First author of MGD-1K. Designed and built this website.</p>
+      <p class="footer__links"><a href="https://rksaha.com" target="_blank" rel="noopener">rksaha.com</a><a href="mailto:ripon.ece@gmail.com">Email</a></p>
+    </div>
+    <span class="footer__copy">© 2020–<span id="year">2026</span> by Ripon Kumar Saha. All Rights Reserved.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip">Download dataset (ZIP)</a>
+      <a href="https://github.com/MGD1K/MGD1k" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://doi.org/10.1016/j.jtos.2022.06.006" target="_blank" rel="noopener">Paper</a>
+      <a href="https://rksaha.com" target="_blank" rel="noopener">rksaha.com</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="vTitle">
+  <div class="v-layout">
+    <div class="v-stage">
+      <div class="v-canvas" id="vCanvas">
+        <div class="v-zoom" id="vZoom">
+          <img id="vThumb" alt="">
+          <img id="vImg" alt="">
+          <canvas id="vOverlay" width="1280" height="640"></canvas>
+        </div>
+        <span class="v-loading" id="vLoading">loading full resolution…</span>
+        <div class="v-zoomctl">
+          <button class="icon-btn" type="button" id="vZoomOut" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+          <span id="vZoomLab" class="mono">1×</span>
+          <button class="icon-btn" type="button" id="vZoomIn" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="v-tools">
+        <div class="seg" role="group" aria-label="Layers">
+          <button type="button" aria-pressed="true" data-layer="mg">Glands</button>
+          <button type="button" aria-pressed="true" data-layer="lid">Eyelid</button>
+        </div>
+        <div class="seg" role="group" aria-label="Label style" id="vStyle">
+          <button type="button" aria-pressed="true" data-v="fill">Filled</button>
+          <button type="button" aria-pressed="false" data-v="outline">Outline</button>
+        </div>
+        <label class="rng">Opacity <input type="range" id="vOp" min="0" max="100" value="80" aria-label="Label opacity"></label>
+        <span class="v-hint">Scroll or pinch to zoom · drag to pan</span>
       </div>
     </div>
-  </section>
-  
-  
+    <aside class="v-side">
+      <div class="v-head">
+        <div><span class="label" id="vIndex">Image</span><h2 class="v-title" id="vTitle">—</h2></div>
+        <div class="v-nav">
+          <button class="icon-btn" type="button" id="vPrev" aria-label="Previous image"><svg><use href="#i-l"/></svg></button>
+          <button class="icon-btn" type="button" id="vNext" aria-label="Next image"><svg><use href="#i-r"/></svg></button>
+          <button class="icon-btn" type="button" id="vClose" aria-label="Close viewer"><svg><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <dl class="v-kv" id="vKv"></dl>
+      <div>
+        <span class="label">Meiboscore readings</span>
+        <table class="grades-table" id="vGrades"></table>
+      </div>
+      <div>
+        <span class="label">Files</span>
+        <div class="v-files" id="vFiles"></div>
+      </div>
+    </aside>
+  </div>
+</dialog>
 
-  <footer class="u-align-center u-clearfix u-footer u-grey-80 u-footer" id="sec-d2fb">
-    <div class="u-clearfix u-sheet u-sheet-1">
-      <p class="u-small-text u-text u-text-variant u-text-1">
-        &copy; 2020–<span id="current-year"></span> by 
-        <a href="https://riponcs.github.io/" target="_blank" class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-palette-1-base u-btn-1">
-          Ripon Kumar Saha
-        </a>. All Rights Reserved. 
-      </p>
-    </div>
-  </footer>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-  </script>
+<script src="assets/js/site.js" defer></script>
 </body>
-
 </html>

@@ -1,0 +1,146 @@
+/* Prototype: "What is a meibomian gland?" as one continuous animated shot in a single view. Self-contained. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ember: #ff7a45; --violet: #a79bff;
+  --text: #f5f5f7; --text-2: #a1a1a6; --text-3: #86868b;
+  --g0: #f0996f; --g1: #dc6636; --g2: #ad431d; --g3: #682812;
+  --ease: cubic-bezier(.25, .1, .25, 1);
+  --gutter: clamp(16px, 4vw, 44px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.47; letter-spacing: -.012em; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* one view: the page never scrolls, gestures move between scenes (story.js) */
+html.js, html.js body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.story { position: relative; height: 100vh; height: 100svh; }
+.stage { position: relative; height: 100%; display: grid; grid-template-columns: minmax(250px, .72fr) minmax(0, 2fr); align-items: center; gap: clamp(24px, 4vw, 64px); width: min(1360px, 100% - 2 * var(--gutter)); margin-inline: auto; padding: 28px 0 64px; }
+
+.caps { position: relative; list-style: none; margin: 0; padding: 0; height: 320px; }
+.caps li { position: absolute; inset: 50% 0 auto 0; transform: translateY(-50%); opacity: 0; will-change: opacity, transform; }
+.caps li:first-child { opacity: 1; }   /* the opening caption shows before story.js has run */
+.caps .n { display: block; margin-bottom: 10px; font: 600 13px/1 var(--mono); letter-spacing: .04em; color: var(--ember); }
+.caps h2 { margin: 0; font-size: clamp(30px, 3.3vw, 48px); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; }
+.caps p { margin: 16px 0 0; max-width: 30ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+
+.canvas { position: relative; width: 100%; aspect-ratio: 5 / 3; max-width: calc((100svh - 120px) * 5 / 3); justify-self: center; border-radius: 28px; overflow: hidden; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 50px 100px -50px rgba(0,0,0,.9); isolation: isolate; }
+.lays { position: absolute; inset: 0; transition: opacity .6s var(--ease); }
+.lay { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#layDraw { will-change: filter; }
+#layPhoto { visibility: hidden; }
+/* the drawing fades in once every kind of moment has been drawn once (story.js, warm-up); the frame stays put */
+.lays.is-warming { opacity: .015; transition: none; }
+/* replay: a quick dip through black instead of a cut */
+.lays.is-dipping { opacity: 0; transition: opacity .2s var(--ease); }
+.lays.is-warming ~ .hud { visibility: hidden; }
+
+.hud { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--text); font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; will-change: opacity; }
+.hud--ir { left: 16px; top: 16px; }
+.hud--ir i { width: 8px; height: 8px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 8px #ff453a; }
+.hud--keys { right: 16px; top: 16px; gap: 14px; font-weight: 500; }
+.hud--keys span { display: inline-flex; align-items: center; gap: 6px; }
+.hud--keys i { width: 10px; height: 10px; border-radius: 3px; }
+.k-gl { background: var(--ember); } .k-lid { background: rgba(167,155,255,.2); border: 2px solid var(--violet); }
+.hud--grade { left: 50%; bottom: 16px; transform: translateX(-50%); gap: 12px; padding: 7px 14px; white-space: nowrap; }
+.hg__lab { color: var(--text-2); font-weight: 500; }
+.hg__scale { position: relative; display: inline-grid; grid-template-columns: repeat(4, 26px); gap: 4px; }
+.hg__scale b { position: relative; z-index: 1; display: grid; place-items: center; height: 22px; border-radius: 6px; font-size: 12px; color: rgba(255,255,255,.75); }
+.hg__scale i { position: absolute; left: 0; top: 0; width: 26px; height: 22px; border-radius: 6px; background: var(--g0); box-shadow: 0 0 0 2px rgba(255,255,255,.9); will-change: transform; }
+.hg__ratio { color: var(--text-2); font-weight: 500; }
+.hg__ratio b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.ctrl { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; align-items: center; gap: 14px; }
+.play { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: var(--text); cursor: pointer; transition: background .2s var(--ease); }
+.play:hover { background: rgba(255,255,255,.22); }
+.play:focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
+.play svg { width: 14px; height: 14px; fill: currentColor; }
+.play .i-pause, .play[aria-pressed="true"] .i-play { display: none; }
+.play[aria-pressed="true"] .i-pause { display: inline; }
+.hint { position: absolute; left: 48px; bottom: 25px; font-size: 13px; color: var(--text-3); pointer-events: none; transition: opacity .4s var(--ease); }
+.hint--touch { display: none; }
+@media (pointer: coarse) { .hint--fine { display: none; } .hint--touch { display: inline; } }
+.track { position: relative; flex: 1; height: 24px; display: flex; align-items: center; }
+.stops { position: absolute; inset: 0; }
+.stop { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; background: none; cursor: pointer; }
+/* inactive dots at >= 3:1 against the page (WCAG 1.4.11); the current scene's dot is larger and ringed */
+.stop::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #6e6e73; box-shadow: 0 0 0 2px #000; transition: background .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
+.stop.is-on::after { background: #f5f5f7; }
+.stop[aria-current="step"]::after { transform: scale(1.3); box-shadow: 0 0 0 2px #000, 0 0 0 3.5px rgba(245,245,247,.55); }
+.stop:hover::after { transform: scale(1.5); }
+.stop:focus-visible { outline: 2px solid #2997ff; outline-offset: -2px; border-radius: 50%; }
+.progress { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: rgba(255,255,255,.7); }
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 22px; padding: 16px 0 64px; }
+  .canvas { order: -1; aspect-ratio: 1 / 1; max-width: min(100%, calc(100svh - 320px)); border-radius: 20px; }
+  .caps { height: 210px; }
+  .caps li { inset: 0 0 auto 0; transform: none; }
+  .caps p { max-width: none; margin-top: 10px; }
+  .hud--keys { display: none; }
+  .hud--grade { bottom: 10px; gap: 8px; padding: 6px 10px; }
+  .hg__ratio { display: none; }
+}
+/* short, wide views (a phone turned sideways, a desktop zoomed to 150% or more): caption beside the film again */
+@media (max-width: 860px) and (max-height: 560px) and (orientation: landscape) {
+  .stage { grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); grid-template-rows: none; align-content: normal; gap: 20px; padding: 10px 0 54px; }
+  .canvas { order: 0; aspect-ratio: 5 / 3; max-width: calc((100svh - 70px) * 5 / 3); border-radius: 16px; }
+  .caps { height: 100%; max-height: 240px; }
+  .caps h2 { font-size: 24px; }
+  .caps p { font-size: 15px; margin-top: 8px; }
+  .ctrl { bottom: 12px; }
+}
+/* the way back to the site, and full screen */
+.home { position: absolute; z-index: 5; top: 16px; left: max(var(--gutter), (100% - 1360px) / 2); display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px 6px 8px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--text-2); font-size: 13px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; transition: background .2s var(--ease), color .2s var(--ease); }
+.home:hover { background: rgba(255,255,255,.14); color: var(--text); }
+.home:focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
+.home svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fs { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: var(--text); cursor: pointer; transition: background .2s var(--ease); }
+.fs[hidden] { display: none; }
+.fs:hover { background: rgba(255,255,255,.22); }
+.fs:focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
+.fs svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fs .i-out, .fs[aria-pressed="true"] .i-in { display: none; }
+.fs[aria-pressed="true"] .i-out { display: inline; }
+/* the last caption leads on into the dataset */
+.cap-next { display: inline-block; margin-top: 18px; color: #2997ff; font-size: 17px; font-weight: 500; text-decoration: none; }
+.cap-next:hover { text-decoration: underline; }
+.cap-next:focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; border-radius: 4px; }
+/* full screen: the film first (story.js sets html.is-fs) */
+html.is-fs .home { display: none; }
+@media (min-width: 861px) {
+  html.is-fs .stage { width: calc(100% - 2 * var(--gutter)); grid-template-columns: minmax(240px, .55fr) minmax(0, 2.6fr); }
+  html.is-fs .canvas { max-width: calc((100svh - 104px) * 5 / 3); }
+}
+@media (max-width: 860px) {
+  .stage { padding-top: 58px; }
+  .canvas { max-width: min(100%, calc(100svh - 362px)); }
+}
+@media (max-width: 860px) and (max-height: 560px) and (orientation: landscape) {
+  .stage { padding-top: 10px; }
+  .canvas { max-width: calc((100svh - 70px) * 5 / 3); }
+  .home { top: 8px; padding: 4px 11px 4px 6px; font-size: 12px; }
+  .caps { margin-top: 34px; }
+  .cap-next { margin-top: 10px; font-size: 15px; }
+}
+
+/* ?embed: the home page's preview (index.html, "Start here"). The film alone fills the frame; the page around it
+   plays and pauses it and owns all input. */
+html.embed body { background: #0b0b0c; }
+html.embed .stage { display: block; width: 100%; height: 100%; margin: 0; padding: 0; }
+html.embed .caps, html.embed .ctrl, html.embed .home { display: none; }
+html.embed .canvas { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+/* the page's call to action (bottom left) and its pill (bottom right) use the bottom band: the grade scale moves up,
+   between the infrared badge (left) and the colour key (right), and each appears only where all three fit */
+html.embed .hud--grade { top: 16px; bottom: auto; }
+@media (min-width: 800px) { html.embed .hud--keys { display: flex; } }
+@media (min-width: 1000px) { html.embed .hg__ratio { display: inline; } }
+
+html.no-js .story { height: auto; }
+html.no-js .stage { height: auto; display: block; padding: 48px 0; }
+html.no-js .caps { height: auto; }
+html.no-js .caps li { position: static; transform: none; opacity: 1; margin-bottom: 24px; }
+html.no-js .canvas, html.no-js .ctrl, html.no-js .home { display: none; }
+@media (prefers-reduced-motion: reduce) { .lays, .lays.is-dipping { transition: none; } }
