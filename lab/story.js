@@ -782,7 +782,7 @@
     const capOp = caps.map(() => 0);
     let capLock = null;                                         // during a jump: the captions that may show (a Set), else null
     const lays = $("#lays");
-    const hint = $("#hint"), track = $("#stops");
+    const hint = $("#hint"), hintEnd = $("#hintEnd"), track = $("#stops");
     const dots = SCENES.map((sc, k) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "stop"; b.style.left = ((k / LAST) * 100).toFixed(2) + "%";
@@ -1001,6 +1001,7 @@
       for (const hd of [hudIr, hudKeys, hudGrade]) hd.setAttribute("aria-hidden", +hd.style.opacity < 0.5 ? "true" : "false");
       prog.style.transform = `scaleX(${(P / LAST).toFixed(4)})`;
       hint.style.opacity = playing ? 0 : (1 - seg(P, 0.02, 0.15)).toFixed(3);
+      if (hintEnd) hintEnd.style.opacity = EMBED || playing ? 0 : seg(P, LAST - 0.15, LAST).toFixed(3);
       const cur = Math.round(goal);
       dots.forEach((d, k) => { d.classList.toggle("is-on", P >= k - 0.001); if (k === cur) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
       if (EMBED) {
@@ -1058,7 +1059,8 @@
       clearTimeout(idleTimer); idleTimer = 0;
       if (!raf) { lastT = 0; raf = requestAnimationFrame(tick); }
     }
-    const step = (dir) => go((warmWait ? warmWait.k : goal) + dir);
+    // a gesture onward once the last scene has arrived leaves the story for the home page (leave(), below)
+    const step = (dir) => { if (dir > 0 && !EMBED && !warmWait && goal === LAST && P === LAST) { leave(); return; } go((warmWait ? warmWait.k : goal) + dir); };
     const resize = () => { const b = canvas.getBoundingClientRect(); AR = b.width / Math.max(1, b.height) || 5 / 3; buildShots(); render(P); };
     addEventListener("resize", resize);
     resize();
@@ -1275,10 +1277,14 @@
     /* ---------------------------------------------------------------- the back pill: when the visitor came from the home page, go Back
        (the page is restored where they left it, and Back from there leaves the site as expected) */
     const home = $("#home");
-    if (home && !EMBED) {
-      let fromHome = false;
-      try { const r = new URL(document.referrer); fromHome = r.origin === location.origin && new URL("../", location.href).pathname.replace(/\/$/, "") === r.pathname.replace(/\/(index\.html)?$/, ""); } catch (e) {}
-      home.addEventListener("click", (e) => { if (fromHome && history.length > 1 && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); history.back(); } });
+    let fromHome = false, leaving = false;
+    try { const r = new URL(document.referrer); fromHome = r.origin === location.origin && new URL("../", location.href).pathname.replace(/\/$/, "") === r.pathname.replace(/\/(index\.html)?$/, ""); } catch (e) {}
+    if (home && !EMBED) home.addEventListener("click", (e) => { if (fromHome && history.length > 1 && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); history.back(); } });
+    // scrolling (or swiping, or an arrow key) on past the last scene leaves the same way the back pill does
+    function leave() {
+      if (leaving) return; leaving = true;
+      if (fromHome && history.length > 1) history.back(); else location.href = home ? home.href : "../";
     }
+    addEventListener("pageshow", () => { leaving = false; });   // returned to through Forward (back/forward cache)
   }
 })();

@@ -4,7 +4,9 @@
 
   /* ------------------------------------------------------------------ config */
   const REPO = "MGD1K/MGD1k", BRANCH = "main", DS = "Expore MGD1k Dataset";
-  const DIRS = { ir: "Original Images", mg: "Meibomian Gland Labels", lid: "Eyelid Lebels" };
+  const DIRS = { ir: "Original Images", mg: "Meibomian Gland Labels", lid: "Eyelid Lebels", grades: "Graded Meiboscore" };
+  // the grade files as released (the "grades" ZIP in the download table holds exactly these)
+  const GRADE_FILES = ["6 Round Meiboscore by MGD Experts.xlsx", "Images with Meiboscore.csv", "200 test Images used for Meiboscore Classification.txt"];
   const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
   const CDN = (dir, f) => `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/${enc(DS + "/" + dir + "/" + f)}`;
   const RAW = (dir, f) => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${enc(DS + "/" + dir + "/" + f)}`;
@@ -834,17 +836,19 @@
       const fflate = await loadFflate(), chunks = [];
       const zip = new fflate.Zip((err, dat) => { if (err) throw err; chunks.push(dat); });
       const add = (path, bytes) => { const f = new fflate.ZipPassThrough(path); zip.add(f); f.push(bytes, true); };
-      const root = "MGD-1K" + (set.length < 1000 ? `-subset-${set.length}` : "") + "/";
+      const PART = { ir: "images", mg: "gland-masks", lid: "eyelid-masks", grades: "meiboscores" };   // one component of all 1,000 (download table)
+      const root = "MGD-1K" + (set.length < 1000 ? `-subset-${set.length}` : sel.length === 1 && PART[sel[0]] ? "-" + PART[sel[0]] : "") + "/";
       if (sel.includes("csv")) {
         const head = "file,eye,lid,expert1_round1,expert1_round2,expert1_round3,expert2_round1,expert2_round2,expert2_round3,consensus,mean,mg_ratio_pct,split\n";
         const rows = set.map((o) => [o.f, o.eye, lidName(o.lid).toLowerCase(), ...o.r.map((v) => (v === null ? "" : v)), o.gt, o.mean, o.ratio, o.test ? "validation" : "train"].join(","));
         add(root + "grades.csv", new TextEncoder().encode(head + rows.join("\n") + "\n"));
       }
-      const jobs = []; set.forEach((o) => sel.forEach((k) => { if (k !== "csv") jobs.push([k, o]); }));
+      const jobs = []; set.forEach((o) => sel.forEach((k) => { if (k !== "csv" && k !== "grades") jobs.push([k, o]); }));
+      if (sel.includes("grades")) GRADE_FILES.forEach((f) => jobs.push(["grades", { g: f }]));
       let done = 0, next = 0; const total = jobs.length || 1, missing = [];
       const worker = async () => {
         while (next < jobs.length) {
-          const [k, o] = jobs[next++], f = k === "ir" ? o.f : k === "mg" ? o.m : o.l;
+          const [k, o] = jobs[next++], f = k === "ir" ? o.f : k === "mg" ? o.m : k === "grades" ? o.g : o.l;
           try { add(root + DIRS[k] + "/" + f, await fetchBytes(DIRS[k], f)); } catch (e) { missing.push(DIRS[k] + "/" + f); }
           done++; if (bar) { bar.style.width = (done / total * 100).toFixed(1) + "%"; prog.setAttribute("aria-valuenow", String(Math.round(done / total * 100))); } label.textContent = ` ${done} / ${total}`;
         }

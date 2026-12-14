@@ -137,10 +137,10 @@ These are content or policy calls the site cannot make on its own:
    should be stated, or the site updated.
 5. **Split.** The 800/200 split is by image, not by patient: most validation IDs also appear in training.
    The site says so; for new benchmarks, split by the numeric ID.
-6. **Where the big downloads live.** The three category ZIPs are Git LFS objects, so downloads count
-   against the account's LFS bandwidth quota, and the gland-mask ZIP predates the 2024 fix to one mask.
-   Hosting archives as **GitHub Release assets** (no bandwidth quota) or on **Zenodo** (adds a citable DOI)
-   is more robust; there is no images-only ZIP today (the site builds one in the browser).
+6. **Where the downloads live.** The full-dataset button is GitHub's ZIP of the dataset repo (only
+   `Expore MGD1k Dataset/`; the old LFS category ZIPs were removed because the repo ZIP carried them as 1 KB
+   pointers). Single components are built in the browser from the same files. Hosting a ZIP as a **GitHub Release
+   asset** or on **Zenodo** (adds a citable DOI) would give a fixed, checksummed archive.
 7. **Paper title.** The arXiv preprint and the journal article have different titles; the site cites
    the journal version and links both.
 8. **Data hygiene for a future v1.1.** Folder names `Expore` / `Lebels`, one `.jpg` among `.JPG` files and

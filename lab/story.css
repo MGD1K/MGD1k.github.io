@@ -60,6 +60,7 @@ html.js, html.js body { height: 100%; overflow: hidden; overscroll-behavior: non
 .play[aria-pressed="true"] .i-pause { display: inline; }
 .hint { position: absolute; left: 48px; bottom: 25px; font-size: 13px; color: var(--text-3); pointer-events: none; transition: opacity .4s var(--ease); }
 .hint--touch { display: none; }
+.hint.hint--end { left: auto; right: 72px; opacity: 0; }   /* on the last scene: the next gesture leaves for the home page */
 @media (pointer: coarse) { .hint--fine { display: none; } .hint--touch { display: inline; } }
 .track { position: relative; flex: 1; height: 24px; display: flex; align-items: center; }
 .stops { position: absolute; inset: 0; }

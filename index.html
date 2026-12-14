@@ -49,10 +49,7 @@
     ],
     "citation": "Saha RK, Chowdhury AMM, Na KS, Hwang GD, Eom Y, Kim J, Jeon HG, Hwang HS, Chung E. Automated quantification of meibomian gland dropout in infrared meibography using deep learning. The Ocular Surface. 2022;26:283-294. doi:10.1016/j.jtos.2022.06.006",
     "distribution": [
-      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Complete dataset", "contentUrl": "https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip"},
-      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Meibomian gland masks", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"},
-      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Eyelid masks", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"},
-      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Graded meiboscores", "contentUrl": "https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"}
+      {"@type": "DataDownload", "encodingFormat": "application/zip", "name": "Complete dataset", "contentUrl": "https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip"}
     ]
   }
   </script>
@@ -582,7 +579,7 @@
           <span class="btn__text">Download full dataset<span class="btn__meta">ZIP · 153 MB</span></span>
         </a>
         <button class="btn btn--ghost btn--block" type="button" data-copy="git clone https://github.com/MGD1K/MGD1k.git"><svg><use href="#i-copy"/></svg>or copy <span class="mono">git clone</span></button>
-        <p class="dl-hero__note">A ZIP of the GitHub repository; unzips to <span class="mono">MGD1k-main/</span>. Inside, the three per‑component ZIPs appear as small pointer files; every image, mask and grade file is included unzipped.</p>
+        <p class="dl-hero__note">A ZIP of the GitHub repository; unzips to <span class="mono">MGD1k-main/Expore MGD1k Dataset/</span>, with every image, mask and grade file.</p>
       </div>
       <div class="dl-hero__art" aria-hidden="true">
         <img src="assets/thumbs/346m.webp" alt="" width="320" height="160"><img src="assets/thumbs/150m.webp" alt="" width="320" height="160"><img src="assets/thumbs/213m.webp" alt="" width="320" height="160">
@@ -593,14 +590,13 @@
     <div class="manifest-wrap reveal">
       <table class="manifest">
         <caption class="visually-hidden">Dataset components</caption>
-        <thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col">SHA‑256</th><th scope="col"><span class="visually-hidden">Download</span></th></tr></thead>
+        <thead><tr><th scope="col">Component</th><th scope="col">Contents</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col"><span class="visually-hidden">Download</span></th></tr></thead>
         <tbody>
           <tr>
             <td data-k="Component"><div class="comp"><img src="assets/img/comp-ir.webp" alt="" loading="lazy" width="240" height="120"><span><b>Infrared images</b><small>Original Images/</small></span></div></td>
             <td data-k="Contents">1,000 reflected‑IR captures, 1280 × 640</td>
             <td data-k="Format" class="mono">JPG</td>
             <td data-k="Size" class="mono num">121.8 MB</td>
-            <td data-k="SHA‑256" class="mono muted">built on demand</td>
             <td><div class="acts"><button class="btn btn--sm btn--ghost" type="button" data-build="ir"><svg><use href="#i-down"/></svg>ZIP <span class="meta">built in browser</span></button></div></td>
           </tr>
           <tr>
@@ -608,24 +604,21 @@
             <td data-k="Contents">1,000 hand‑traced gland masks, aligned to the images</td>
             <td data-k="Format" class="mono">PNG · 8‑bit</td>
             <td data-k="Size" class="mono num">24.4 MB</td>
-            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="efdaf8fce332212cbd0970feb7aca581917e2c688a0b7f8e5ddd6243e8f52b38" title="Copy SHA-256">efdaf8fc…f52b38</button></td>
-            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+            <td><div class="acts"><button class="btn btn--sm btn--ghost" type="button" data-build="mg"><svg><use href="#i-down"/></svg>ZIP <span class="meta">built in browser</span></button></div></td>
           </tr>
           <tr>
             <td data-k="Component"><div class="comp"><img src="assets/img/comp-lid.webp" alt="" loading="lazy" width="240" height="120"><span><b>Eyelid masks <span class="by">human</span></b><small>Eyelid Lebels/</small></span></div></td>
             <td data-k="Contents">1,000 hand‑traced tarsal‑region masks</td>
             <td data-k="Format" class="mono">PNG · 8‑bit</td>
             <td data-k="Size" class="mono num">6.8 MB</td>
-            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="9c6cfb21daa8f0c4a6f24167917fc65570d179f9016b58cfdac4bda5d67a3e91" title="Copy SHA-256">9c6cfb21…a3e91</button></td>
-            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+            <td><div class="acts"><button class="btn btn--sm btn--ghost" type="button" data-build="lid"><svg><use href="#i-down"/></svg>ZIP <span class="meta">built in browser</span></button></div></td>
           </tr>
           <tr>
             <td data-k="Component"><div class="comp"><span class="comp-grades" aria-hidden="true"><i class="g0"></i><i class="g1"></i><i class="g1"></i><i class="g2"></i><i class="g1"></i><i class="g3"></i></span><span><b>Meiboscores <span class="by">human</span></b><small>Graded Meiboscore/</small></span></div></td>
             <td data-k="Contents">6 readings + consensus (XLSX), consensus (CSV), 200‑image validation list (TXT)</td>
             <td data-k="Format" class="mono">XLSX · CSV · TXT</td>
-            <td data-k="Size" class="mono num">56 KB</td>
-            <td data-k="SHA‑256"><button class="sha" type="button" data-copy="11d5e5d5d837397f176067d88c95492ce9c1fed261eeb8bb4bd49c47e1902fbf" title="Copy SHA-256">11d5e5d5…902fbf</button></td>
-            <td><div class="acts"><a class="btn btn--sm btn--ghost" href="https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"><svg><use href="#i-down"/></svg>ZIP</a></div></td>
+            <td data-k="Size" class="mono num">106 KB</td>
+            <td><div class="acts"><button class="btn btn--sm btn--ghost" type="button" data-build="grades"><svg><use href="#i-down"/></svg>ZIP <span class="meta">built in browser</span></button></div></td>
           </tr>
         </tbody>
       </table>
@@ -649,12 +642,11 @@
       <article class="card reveal">
         <h3 class="card-title">Layout &amp; naming</h3>
 <pre class="tree"><span class="d">MGD1k/</span>
-├─ <span class="d">Expore MGD1k Dataset/</span>
-│  ├─ <span class="d">Original Images/</span>          <span class="c">1,000 × .JPG</span>
-│  ├─ <span class="d">Meibomian Gland Labels/</span>   <span class="c">1,000 × .png</span>
-│  ├─ <span class="d">Eyelid Lebels/</span>            <span class="c">1,000 × .png</span>
-│  └─ <span class="d">Graded Meiboscore/</span>        <span class="c">.xlsx · .csv · .txt</span>
-└─ <span class="d">Download Dataset by Category/</span>  <span class="c">3 × .zip</span></pre>
+└─ <span class="d">Expore MGD1k Dataset/</span>
+    ├─ <span class="d">Original Images/</span>          <span class="c">1,000 × .JPG</span>
+    ├─ <span class="d">Meibomian Gland Labels/</span>   <span class="c">1,000 × .png</span>
+    ├─ <span class="d">Eyelid Lebels/</span>            <span class="c">1,000 × .png</span>
+    └─ <span class="d">Graded Meiboscore/</span>        <span class="c">.xlsx · .csv · .txt</span></pre>
         <dl class="dict">
           <dt>DMI_OD_…</dt><dd>OD = right eye, OS = left eye</dd>
           <dt>…_UPPER_…</dt><dd>UPPER or LOWER eyelid</dd>
@@ -718,13 +710,12 @@ sheet = openpyxl.load_workbook(root / <span class="s">"Graded Meiboscore/6 Round
 <pre><span class="c"># everything (images, masks, grades)</span>
 git clone https://github.com/MGD1K/MGD1k.git
 
-<span class="c"># or a single component</span>
-curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Meibomian%20Gland%20Labels.zip"</span>
-curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Eyelid%20Lebels.zip"</span>
-curl -LO <span class="s">"https://media.githubusercontent.com/media/MGD1K/MGD1k/main/Download%20Dataset%20by%20Category/Graded%20Meiboscore.zip"</span>
+<span class="c"># or the same as one ZIP</span>
+curl -L -o MGD1k.zip https://github.com/MGD1K/MGD1k/archive/refs/heads/main.zip
 
-<span class="c"># verify</span>
-sha256sum *.zip</pre>
+<span class="c"># or a single component, e.g. the eyelid masks</span>
+git clone --depth 1 --filter=blob:none --sparse https://github.com/MGD1K/MGD1k.git
+cd MGD1k &amp;&amp; git sparse-checkout set <span class="s">"Expore MGD1k Dataset/Eyelid Lebels"</span></pre>
         </div>
       </article>
     </div>
